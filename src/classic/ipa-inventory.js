@@ -38,13 +38,8 @@ function inventoryChart(cfg){
   .flatMap(entry=>LinguisticsCore.entryTokens(cfg,entry)))]:[];
  const groupName=group.find(([key])=>key===code)[1];
  return `<form id="inventoryChartForm" class="card">
-  <div class="card-head"><div><div class="panel-kicker">Shared sound inventory</div><h2>${inventoryRoles[role]} · ${groupName}</h2></div>
+  <div class="card-head"><div><div class="panel-kicker">Shared sound inventory</div><h3>Sound inventory</h3><p class="hint">${entries.length} saved · ${groupName}</p></div>
   <button type="button" data-sound-page="inventory">Advanced inventory editor <svg class="ui-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
-  <button type="button" class="spaced" data-local-frequencies>Formation & frequencies for this role</button>
-  <div class="row inventory-switch" role="group" aria-label="Inventory role">${Object.entries(inventoryRoles).map(([key,label])=>
-   `<button type="button" class="${key===role?'primary':'ghost'}" data-inventory-code="${inventoryGroups[key][0][0]}" aria-pressed="${key===role}">${label}</button>`).join('')}</div>
-  ${group.length>1?`<div class="row inventory-switch" role="group" aria-label="Inventory category">${group.map(([key,label])=>
-   `<button type="button" class="${key===code?'primary':'ghost'}" data-inventory-category="${key}" aria-pressed="${key===code}">${label}</button>`).join('')}</div>`:''}
   <p class="muted">Select a sound to stage it for this role. Save to apply the staged changes. The chart uses the same inventory as Morphology.</p>
   <div class="fields section-gap">
    <label>Find IPA symbol<input id="inventorySymbolSearch" type="search" autocomplete="off" spellcheck="false" data-view-only></label>

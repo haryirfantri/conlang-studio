@@ -58,7 +58,7 @@ function Notices() {
 }
 function App() {
   const s = useWorkspace();
-  const [expanded, setExpanded] = useState(false),
+  const [expanded, setExpanded] = useState(true),
     [searchOpen, setSearchOpen] = useState(false),
     [menuOpen, setMenuOpen] = useState(false);
   const main = useRef<HTMLElement>(null),
@@ -113,16 +113,13 @@ function App() {
         </Button>
         <div className="m-brand">
           <span className="m-seal" aria-hidden="true">
-            ʃ
+            ɑ
           </span>
           <span>
-            Conlang Studio<small>LANGUAGE ATELIER</small>
+            Conlang Studio<small>A WORKSPACE FOR LANGUAGE</small>
           </span>
         </div>
-        <label className="m-language">
-          <span className="m-projectmark" aria-hidden="true">
-            ✳
-          </span>
+        <label className="m-language m-mobile-language">
           <span>
             <small>LANGUAGE</small>
             <select
@@ -139,6 +136,11 @@ function App() {
             </select>
           </span>
         </label>
+        <div className="m-workspacecrumb">
+          <span>{s.language.name}</span><ChevronRight aria-hidden="true" />
+          <strong>{current.name}</strong>
+        </div>
+        <span className="m-preview">Design preview</span>
         <Button
           className="m-appsearch"
           onPress={() => setSearchOpen(true)}
@@ -146,9 +148,9 @@ function App() {
         >
           <span>
             <Search />
-            <span>Find tools and words…</span>
+            <span>Search workspace</span>
           </span>
-          <kbd>Ctrl / ⌘ K</kbd>
+          <kbd>⌘ K</kbd>
         </Button>
         <div className="m-headeractions">
           <span
@@ -160,12 +162,11 @@ function App() {
             {s.status}
           </span>
           <Button
-            className="m-button primary m-quickadd"
+            className="m-iconbutton m-quickadd"
             onPress={() => bridge.editWord()}
             aria-label="Add a word"
           >
             <Plus />
-            <span>New word</span>
           </Button>
           <WorkspaceBackupButton
             className="m-iconbutton m-export"
@@ -175,27 +176,30 @@ function App() {
         </div>
       </header>
       <aside className="m-rail" aria-label="Workspace navigation">
+        <label className="m-language m-sidebar-language">
+          <small>YOUR LANGUAGE</small>
+          <select aria-label="Active language" value={s.languageId}
+            onChange={(e) => bridge.selectLanguage(e.target.value)}>
+            {s.languages.map((l) => <option key={l.id} value={l.id}>{l.name}{l.autonym ? " · " + l.autonym : ""}</option>)}
+          </select>
+        </label>
+        <Nav current={s.module} onGo={(id) => go(id)} expanded={expanded} />
+        <div className="m-sidebarfooter">
+        <Button className="m-newlanguage" onPress={bridge.newLanguage} aria-label="New language">
+          <Plus aria-hidden="true" />
+          {expanded && "New language"}
+        </Button>
         <Button
           className="m-railresize"
           aria-label={expanded ? "Collapse navigation" : "Expand navigation"}
           onPress={() => setExpanded(!expanded)}
         >
           {expanded ? <PanelLeftClose /> : <PanelLeftOpen />}
-          {expanded && <span>Collapse navigation</span>}
+          {expanded && <span>Collapse sidebar</span>}
         </Button>
-        <Nav current={s.module} onGo={(id) => go(id)} expanded={expanded} />
-        <Button className="m-newlanguage" onPress={bridge.newLanguage}>
-          <Plus />
-          {expanded ? "New language" : "New"}
-        </Button>
+        </div>
       </aside>
       <main className="m-main" id="main" ref={main} tabIndex={-1}>
-        <div className="m-breadcrumb">
-          <span>Studio</span>
-          <ChevronRight />
-          <span>{current.name}</span>
-          <span className="m-buildlabel">Preview · distributed generation settings</span>
-        </div>
         <Notices />
         {s.module === "syntax" && (
           <SyntaxPanel key={s.languageId} s={s} onGo={go} />
@@ -206,7 +210,7 @@ function App() {
         )}
         <ContentIsland active={!migrated} />
         <footer className="m-footer">
-          <span>Conlang Studio · Your language, your decisions.</span>
+          <span>Design preview <span aria-hidden="true">/</span> {s.language.name}</span>
           <Button className="m-textbutton" onPress={() => go("settings")}>
             Workspace & backups
             <ArrowUpRight />

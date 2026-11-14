@@ -12,6 +12,8 @@
 - `frontend/main.tsx`: app shell, bridge subscription, legacy content island and
   error boundary. Syntax remains in its existing focused components.
 - `frontend/tokens.css`: shared product tokens; `frontend/studio.css`: layouts.
+- `frontend/phonology-workspace.css`: contextual sound-system editor layout;
+  `frontend/syntax.css`: bounded Syntax component styles.
 - `ui/`: HTML shell, classic bridge and atelier control source.
 - `syntax/`, `styles/`, `dist/data-format.md`: existing owned build inputs.
 
