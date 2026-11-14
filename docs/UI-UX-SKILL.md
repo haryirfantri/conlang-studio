@@ -1,28 +1,32 @@
-# UI UX Pro Max for Conlang Studio
+# UI UX Pro Max development guidance
 
-Project-local Codex skill: `.agents/skills/ui-ux-pro-max/SKILL.md`.
+UI UX Pro Max is installed in the cloud environment, outside this repository:
 
-Installed from `ui-ux-pro-max-cli@2.15.0` using `uipro init --ai codex`.
-Upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
-The installer also bundles unrelated skills; only ui-ux-pro-max is retained.
-The upstream MIT license is included in the skill directory as LICENSE.txt.
+`/workspace/environment-skills/.agents/skills/ui-ux-pro-max/SKILL.md`
 
-These files support development; they are not application runtime dependencies
-and are outside the deployed dist directory. Python 3 is required for searches;
-no additional Python packages or API keys are required. Start a new Codex session
-if the skill is not automatically discovered, or explicitly reference SKILL.md.
+It was moved byte-for-byte from the former repository copy, installed using
+`ui-ux-pro-max-cli@2.15.0`. The environment copy retains its MIT license, Python
+search engine and reference data. Upstream:
+https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 
-Example from the repository root:
+Environment startup instructions reference this path for UI/UX work across its
+repositories. The path is specific to this environment, not an account-wide
+installation or a prerequisite for building or running Conlang Studio. Other
+machines may use their own installation, or follow the project guidance directly.
+
+Example in this cloud environment:
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 python3 .agents/skills/ui-ux-pro-max/scripts/search.py \
+PYTHONDONTWRITEBYTECODE=1 python3 \
+  /workspace/environment-skills/.agents/skills/ui-ux-pro-max/scripts/search.py \
   "accessible data table keyboard navigation" --stack react
 ```
 
-Use recommendations to inform project-specific decisions. Installing this skill
-does not redesign the app. Preserve local workspace recovery, IPA character
-coverage and the existing source/build layout when implementing design changes.
+Preserve Conlang Studio's workspace recovery, IPA character coverage and source/
+build boundaries when applying recommendations. The skill does not automatically
+redesign the app. Keep environment tooling outside the deployed dist directory.
 
-For updates, install a selected CLI version in a temporary directory, inspect the
-generated files, and replace only this skill after reviewing the diff. Retain
-the license and run the local search and project validation before committing.
+The environment records installation provenance and file hashes in
+`/workspace/environment-skills/ui-ux-pro-max-provenance.json`. Review updates in
+that environment library, retain the license and validate its searches. Do not
+copy skill updates into this repository merely to refresh shared tooling.

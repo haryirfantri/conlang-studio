@@ -1,9 +1,9 @@
 # Conlang Studio development
 
-For UI/UX tasks, read `.agents/skills/ui-ux-pro-max/SKILL.md` and use its local
-search tools where helpful. Treat recommendations as guidance; preserve this
-project's storage contracts, IPA font coverage, accessibility and script order.
-Installation provenance and maintenance notes are in `docs/UI-UX-SKILL.md`.
+For UI/UX tasks, use the environment's UI UX Pro Max skill when available;
+see `docs/UI-UX-SKILL.md` for its location. Treat recommendations as guidance;
+preserve this project's storage contracts, IPA font coverage, accessibility and
+script order. The project remains usable without an installed design skill.
 
 Use Node 24 and npm with the committed package-lock.json. Install with `npm ci`.
 Validate changes with `npm run typecheck`, `npm run build`, and `npm test`.
