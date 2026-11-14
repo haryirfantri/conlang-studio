@@ -21,6 +21,10 @@ Worker, custom domain, or D1 binding is needed. Do not change the preview comman
 to `wrangler deploy`, merge this branch into main, or deploy production during
 review. Preview functionality is currently marked open beta by Wrangler.
 
+Wrangler requires a top-level `"previews": {}` block to enable this command.
+This feature branch includes it; assets and compatibility settings remain at
+the top level. The main branch is not changed by this configuration update.
+
 The earlier standalone-Worker preview configuration was removed before the
 branch's first push because built-in preview settings were confirmed available.
 
