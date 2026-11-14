@@ -1,0 +1,1009 @@
+{
+  "format": 1,
+  "source_version": 52,
+  "source_commit": "2c3d2fcf6836ac7a73ae90f18e0cb31c8bcbf310",
+  "runtime_sha256": "a886d63d30e8378c009edd5743de06a9d2914d743d3cbeb11ea7b0228196d386",
+  "note": "Checksums cover all payload files except this manifest. No dependencies or user workspaces are included.",
+  "files": [
+    {
+      "path": ".env.example",
+      "size_bytes": 234,
+      "sha256": "74d42a48b2eecb9f7a80475792e79267d6f230374f320cb01b19d34869c18b52"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 377,
+      "sha256": "078c511438cbf98a1ad1ca507607352e5e135a393cffdfe378ce984b918db90d"
+    },
+    {
+      "path": ".node-version",
+      "size_bytes": 3,
+      "sha256": "68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53"
+    },
+    {
+      "path": ".nvmrc",
+      "size_bytes": 3,
+      "sha256": "68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53"
+    },
+    {
+      "path": "AGENTS.md",
+      "size_bytes": 1339,
+      "sha256": "41bf6b62ab9c651a4375a83c07cd5cdce0dd8f41373a5b1fb30c74cef425669e"
+    },
+    {
+      "path": "ASSIGNMENT-FREQUENCIES-RELEASE.md",
+      "size_bytes": 3786,
+      "sha256": "ba98bef88bf91f13c39f030d41faf645cbd71aba2a7e49a933c916c079801cb5"
+    },
+    {
+      "path": "ATELIER.md",
+      "size_bytes": 7006,
+      "sha256": "ceb4132e7b2203db759c2c2f930f5857bceb77c2ffa9b6320d14c9a45ef7cc5d"
+    },
+    {
+      "path": "EXPORT-REPORT.md",
+      "size_bytes": 5203,
+      "sha256": "9399a8886023458d660ebab19cc095468a2f6d74f833b888b7a534ae82d9efee"
+    },
+    {
+      "path": "FORMATION-PROFILES-RELEASE.md",
+      "size_bytes": 3263,
+      "sha256": "f2c2aa65176ed0e7d37d76c5c9d943787734320d129bbe78c729f805ed1c39bc"
+    },
+    {
+      "path": "MIGRATION.md",
+      "size_bytes": 6165,
+      "sha256": "8e95b322239be78d5d9e3a4c76ecd04f36b3c27d10b0076c3429dbd96d64c411"
+    },
+    {
+      "path": "PHASE23-RELEASE.md",
+      "size_bytes": 2676,
+      "sha256": "d1b0fc2242c0ba0ca9064a60a7cd1fb9c0333e0c7d96717b6928bd3919fb54ad"
+    },
+    {
+      "path": "QA-V42.md",
+      "size_bytes": 1858,
+      "sha256": "81c5cc8b96aa016e57a26cd72f17714a48bdac06e3682ddce641714ceb79ac76"
+    },
+    {
+      "path": "QA-V43.md",
+      "size_bytes": 5397,
+      "sha256": "dfcbd69786860e8766ef025456a30a4d2980cc9010c8a3af5eab4808c5293a1d"
+    },
+    {
+      "path": "QA-V44.md",
+      "size_bytes": 9708,
+      "sha256": "b7f38f7331a513bdbad7a81dfd2a03d12f8dd93de39b940a71d1217be4f0043d"
+    },
+    {
+      "path": "QA-V45.md",
+      "size_bytes": 7475,
+      "sha256": "8a7a968568e79763a61501034ae8098b9f634fd828c231ad655647f9068efb8d"
+    },
+    {
+      "path": "QA-V46.md",
+      "size_bytes": 2662,
+      "sha256": "811d373985e2413f17173b5a6ba81393c04f088c789247f61f3a5e602c81544f"
+    },
+    {
+      "path": "RANDOMIZATION-RELEASE.md",
+      "size_bytes": 2253,
+      "sha256": "1e2b85808d83d3ccea0e7a3e43e58a70d8aaa13d3c2cdfe955626932017192aa"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 7478,
+      "sha256": "8c051797059b2847a8e01a2679a04923858c5dac1c6ddf980ea01acdf42034e7"
+    },
+    {
+      "path": "dist/addition-review-ui.js",
+      "size_bytes": 28372,
+      "sha256": "79b740fa590933fc55bdb7b9178b91a52e1f60fb4f11b847b8318cdca5101ce8"
+    },
+    {
+      "path": "dist/addition-review.js",
+      "size_bytes": 27074,
+      "sha256": "58a4681c7043826c156a68f6e98713f6a3ed9779dd568f08ba8fc7a06fa5eb49"
+    },
+    {
+      "path": "dist/app.js",
+      "size_bytes": 23744,
+      "sha256": "4250fcae10c532640c7b0dcf139681cf936222d21dc058f21aeb36608e1e35c2"
+    },
+    {
+      "path": "dist/application.js",
+      "size_bytes": 973588,
+      "sha256": "6ba75821dc76ddf48c54c7d9d166d7fb49d2c31b1b020877743b3c7bd29fc333"
+    },
+    {
+      "path": "dist/assignment-draft.js",
+      "size_bytes": 891,
+      "sha256": "68369338c37ce593503232b6ceb23b5de71abc5deb6247df7eff187b70fc2013"
+    },
+    {
+      "path": "dist/assignment-frequencies-ui.js",
+      "size_bytes": 10653,
+      "sha256": "a59a38fc7060616adfbacd0c02c9d0a77df2f55696298f37dce5eb79ed69b278"
+    },
+    {
+      "path": "dist/assignment-frequencies.js",
+      "size_bytes": 4997,
+      "sha256": "0bba5eecbb82de568228d5e4f3dac4ca9bd7ae9e5a1a28124650e7143197b800"
+    },
+    {
+      "path": "dist/atelier-controls.js",
+      "size_bytes": 5205,
+      "sha256": "5b0848dd9471d4c4983bb66101479a33a5c7372160d9fc58e528d5d5c830a96b"
+    },
+    {
+      "path": "dist/atelier.css",
+      "size_bytes": 25431,
+      "sha256": "92cc652dbbbbd27e211cf65caef64a6d5198c5eb1677ffe42a02095a2d9906f0"
+    },
+    {
+      "path": "dist/bank-browser.js",
+      "size_bytes": 5319,
+      "sha256": "e9769303c36d7dba3489b32b451c2850fdc06885826d6a8498c04620da66a617"
+    },
+    {
+      "path": "dist/bulk-actions.js",
+      "size_bytes": 5622,
+      "sha256": "76b87c8c760c6cc0a066b105ef835ed4e9135fbcce77bc5101f9173bc38e4da4"
+    },
+    {
+      "path": "dist/composition-ui.js",
+      "size_bytes": 16462,
+      "sha256": "7a433ffd8bc1fab97669dbf356a4aed7ddc74e7660b5f63f21f65f7e6eba9f94"
+    },
+    {
+      "path": "dist/composition.js",
+      "size_bytes": 11045,
+      "sha256": "4a506419d5a202cd023a321d9ef4564ad003c5028407bd6b87ba2bcb263cb869"
+    },
+    {
+      "path": "dist/concept-data.js",
+      "size_bytes": 80,
+      "sha256": "c0c29b8fbec19b42ed1cbba5b12ae04ba14e839071b0e1fbdde55957b6466fd7"
+    },
+    {
+      "path": "dist/concept-suggestion-profiles.js",
+      "size_bytes": 17713,
+      "sha256": "3b5268921cd4d97bf16a4a456070d08933a5eed419cf4835ddf5a7439a0fb316"
+    },
+    {
+      "path": "dist/data-format.md",
+      "size_bytes": 23415,
+      "sha256": "b3dafad098a7006f4e9ab24c3bd790472f6356d0ae7564cbf41431b80558d58f"
+    },
+    {
+      "path": "dist/descendants.js",
+      "size_bytes": 2206,
+      "sha256": "93b5f13447742781054b3f9d03e59f7e6684b3ff40b01f73946c90ad3ac918a4"
+    },
+    {
+      "path": "dist/edit-safety.js",
+      "size_bytes": 3260,
+      "sha256": "7fdfaaa9f4b3b89b407b727df6c7854a43c8238b684330ad4789018f2f2b28ac"
+    },
+    {
+      "path": "dist/editor-forms.js",
+      "size_bytes": 6851,
+      "sha256": "76a6b6bc323e59c7163e5ddb1e28bac77e1f07d400f0f1cfb2343494dc220ddb"
+    },
+    {
+      "path": "dist/engines/3.0.0.js",
+      "size_bytes": 10496,
+      "sha256": "b23b850002618a5605d4e17addedaa4d151cd383bb8b9085e3e6333a9d5f5514"
+    },
+    {
+      "path": "dist/engines/4.0.0.js",
+      "size_bytes": 11314,
+      "sha256": "3e73ca3c5bbc5b5d928243b2a258bffea1b87d3ed8ac0ac6fcb5e70770b9d735"
+    },
+    {
+      "path": "dist/engines/5.0.0.js",
+      "size_bytes": 12071,
+      "sha256": "7d09b87ddde39e93c8c897e8ae679123aae68548c70b2218d6648ed5061b006e"
+    },
+    {
+      "path": "dist/engines/phonology-1.0.0.js",
+      "size_bytes": 10155,
+      "sha256": "e51e916779cff718876f2156cb06aaa6442c1e9b6a7010e7da0b9951ad8e1946"
+    },
+    {
+      "path": "dist/entry-picker.js",
+      "size_bytes": 6844,
+      "sha256": "d0a9028585384bd5c19723cb6156f99a7ac5075945b5020a81f824752f1fdfc9"
+    },
+    {
+      "path": "dist/flowbite-LICENSE.md",
+      "size_bytes": 1070,
+      "sha256": "2ef12ba4b6b1172b8139d382e8b285e1ae034350151a71cb43fe55ca63199e6e"
+    },
+    {
+      "path": "dist/fonts/DejaVu-LICENSE.txt",
+      "size_bytes": 2381,
+      "sha256": "32c2cb07a47e23d71f2efc1c37f18d568bf420dd498d1879cac0c66ae0c93920"
+    },
+    {
+      "path": "dist/fonts/studio-phonetic.woff",
+      "size_bytes": 91460,
+      "sha256": "d2871a07969832ab7cd02d6ae4f9a43b746bcb9e82832a6e7c0e7987520758fe"
+    },
+    {
+      "path": "dist/formation-profiles.js",
+      "size_bytes": 3903,
+      "sha256": "4128aa42d0ee8c72a83b7e4ed70c37e5a28a909ddfaa20bc68941e19cfa94eee"
+    },
+    {
+      "path": "dist/frequency-editor.css",
+      "size_bytes": 1093,
+      "sha256": "617f5a2545699337a5c2657db52c5c26312eef21008b70760c863f8bb99ac714"
+    },
+    {
+      "path": "dist/generation-review-ui.js",
+      "size_bytes": 12147,
+      "sha256": "bc061b7acb340aabdba8ff8a29d7599880c02da0a063ebcb62aa936f082ba101"
+    },
+    {
+      "path": "dist/generation-review.js",
+      "size_bytes": 3172,
+      "sha256": "7d18811bbbe37d8f8e881556aa0ba3caa48dd225d08bfaebb0771b74794ddf61"
+    },
+    {
+      "path": "dist/grammar-autosave.js",
+      "size_bytes": 2049,
+      "sha256": "2cddf1212cd0963c70bcfe46f8f04e810fbd534c30c84db29973109cb0f0ee3a"
+    },
+    {
+      "path": "dist/grammar-examples.js",
+      "size_bytes": 7261,
+      "sha256": "edde0ebd494702883d526b2b55bb1f4b8d9f66c1599c6b3b37665fae6792b672"
+    },
+    {
+      "path": "dist/index.html",
+      "size_bytes": 13519,
+      "sha256": "726a09c12ea2eceadecfda6b9a657994f3ed7525d6aba5ba826a9c436ec2d7d2"
+    },
+    {
+      "path": "dist/ipa-inventory.js",
+      "size_bytes": 12961,
+      "sha256": "5f3cdc11c864f586596b5c045ff906c33c65df49bbf50841451828972f82bb1b"
+    },
+    {
+      "path": "dist/ipa-reference.js",
+      "size_bytes": 1580,
+      "sha256": "bf38d1f362b165c34d3270ed4c2aea9b124fc84eb98bb2eba369b131776c7391"
+    },
+    {
+      "path": "dist/lab.js",
+      "size_bytes": 13971,
+      "sha256": "9c79fe21f23e5b529b5fb54028cab767c355d153c6c93d79391d2b4fe3affbc4"
+    },
+    {
+      "path": "dist/language-tools.js",
+      "size_bytes": 60693,
+      "sha256": "944b6d4d4e9373e5611ecad34d30aee9b4a0849086fbd31e6b4b1e38a30e7525"
+    },
+    {
+      "path": "dist/lexical-suggestions.js",
+      "size_bytes": 5068,
+      "sha256": "f8e641fb9d995576bb14e330cf50da566bb405658cb09fef07c028d62ad2f26f"
+    },
+    {
+      "path": "dist/lexicon-transfer-ui.js",
+      "size_bytes": 2411,
+      "sha256": "fbdb97662212310ca937b888fb7a010abb60c39192446b198bb7e817cbc06473"
+    },
+    {
+      "path": "dist/lexicon-transfer.js",
+      "size_bytes": 4869,
+      "sha256": "905691a128539f64c83de0a3d1ea32d218c051bad3724770d34796e995ff75fd"
+    },
+    {
+      "path": "dist/lexicon-view.js",
+      "size_bytes": 16857,
+      "sha256": "d5c0d44e56ed591aa75c7df9b9931c351abadf14bef02da603243fdcf9bcb886"
+    },
+    {
+      "path": "dist/linguistics-core.js",
+      "size_bytes": 10207,
+      "sha256": "9e110f6d705d35f8e11fb5d276594a09fbc6684433be95df149cec044c2bc942"
+    },
+    {
+      "path": "dist/list-removal.js",
+      "size_bytes": 11404,
+      "sha256": "8f0838fe15da5532d559340b12b84c02eb23d536f6bd38f798b1e4caf7742193"
+    },
+    {
+      "path": "dist/location-state.js",
+      "size_bytes": 1663,
+      "sha256": "e68ba8b02085622a3c66942ea2c326888c93f7ab28993c73147bd13dbb971854"
+    },
+    {
+      "path": "dist/location-ui.js",
+      "size_bytes": 3911,
+      "sha256": "5ff2e034ded1ef8ee4ed579f51f98806d3f8b5e975faf2466462cba9db139a60"
+    },
+    {
+      "path": "dist/modern/studio-modern.css",
+      "size_bytes": 43517,
+      "sha256": "83cf2a0601f3a293503c99571a35125cdeb63d5c29a0e03019f09bad754ef0d9"
+    },
+    {
+      "path": "dist/modern/studio-modern.js",
+      "size_bytes": 463713,
+      "sha256": "bfd7ebd18ba1d807eb64c1d0e95fe34c920a200f514792b072b025145cda3d12"
+    },
+    {
+      "path": "dist/morpheme-links-ui.js",
+      "size_bytes": 2319,
+      "sha256": "dd1dd2b4dcd080244a96bfdfa94e91668d16c3b67b50659e84d4d8f65a041493"
+    },
+    {
+      "path": "dist/morpheme-links.js",
+      "size_bytes": 3509,
+      "sha256": "796b77de4663e02e8b27b77f6569bf31b561a3b54c58fbb55c670a78a37b31a6"
+    },
+    {
+      "path": "dist/morphology.js",
+      "size_bytes": 12066,
+      "sha256": "f98916f9000f9adec2dc263a7e53308c4f138f4c4f63fb1933187ddc9cd464b6"
+    },
+    {
+      "path": "dist/navigation.js",
+      "size_bytes": 3054,
+      "sha256": "f22bd4be47d66eece35928fada48b753f42671ef8ed0e0a19b63f26d89377cda"
+    },
+    {
+      "path": "dist/orthography-core.js",
+      "size_bytes": 3206,
+      "sha256": "69e840117a81c94df65ff06a3740a01a6cc5fc472d8fea9552f4c2a1f41e0270"
+    },
+    {
+      "path": "dist/orthography-view.js",
+      "size_bytes": 8671,
+      "sha256": "8a53076a5f3e930c8952ecc4aadcf1715083330cfd72ee586aae9226b88e38ff"
+    },
+    {
+      "path": "dist/overview.js",
+      "size_bytes": 8387,
+      "sha256": "8fb2ea5ce36565aacef03f073c8c4fd56353d5c5e8fc748695a69040304709d1"
+    },
+    {
+      "path": "dist/paged-table.js",
+      "size_bytes": 977,
+      "sha256": "e45473a8b8f2175142a56c7fbb2bc319061c7cd3f6c778e3db0ce5298df38e8a"
+    },
+    {
+      "path": "dist/recovery.js",
+      "size_bytes": 2455,
+      "sha256": "ab291634138cf1bd8b9eff32a45bbe39d330c7052500a5de287efee2b307210c"
+    },
+    {
+      "path": "dist/removal-core.js",
+      "size_bytes": 2891,
+      "sha256": "0ec8b60243e10e9e2cfd526e448a6a2b445c236e75211def3ebca20f8cfb2c3c"
+    },
+    {
+      "path": "dist/removal-undo-ui.js",
+      "size_bytes": 1080,
+      "sha256": "f1690352417cc463f78aa52419851979955d3482cc3fd11af5e84a5e888aa15a"
+    },
+    {
+      "path": "dist/removal-undo.js",
+      "size_bytes": 882,
+      "sha256": "e37c3abe8714f80801d905530c27f77198451cfe3c5cd7f018796d4f76c54dc5"
+    },
+    {
+      "path": "dist/semantics-section.js",
+      "size_bytes": 40379,
+      "sha256": "10f9750eaf0fab630d33a66a297571c7b099768bf2ff44115e4da85037537aa8"
+    },
+    {
+      "path": "dist/semantics-ui.js",
+      "size_bytes": 16265,
+      "sha256": "1631fa676104cf0106853075a26558d5089b7595fab17a2f3373bdebc671c10e"
+    },
+    {
+      "path": "dist/semantics.js",
+      "size_bytes": 20297,
+      "sha256": "3fcbf16003fef6c7d1923ac0ee1b33ba02b5f5a8dde790d5a1bf4c732d73cb3f"
+    },
+    {
+      "path": "dist/shared-concept-catalog.js",
+      "size_bytes": 452099,
+      "sha256": "e97b1e14a09451e9d6d4c89c07344cd670de016fd692bd2aac1741f9c56a3210"
+    },
+    {
+      "path": "dist/sound-system.js",
+      "size_bytes": 4607,
+      "sha256": "b2651314a1ac725703c979aae75f2fa781f5b6af0cab09e04dff318a52c57cba"
+    },
+    {
+      "path": "dist/sounds.js",
+      "size_bytes": 10390,
+      "sha256": "c76d71d830a3bdc5ab518030728bb5830ee28a206ebdc30a61d57fbb11869d17"
+    },
+    {
+      "path": "dist/structured-editors.js",
+      "size_bytes": 6230,
+      "sha256": "e4763f88d34d1330e4b378a8f3e8dad8fb1d8e5b70f930a39ddbb7809ebe6692"
+    },
+    {
+      "path": "dist/studio-core.js",
+      "size_bytes": 4719,
+      "sha256": "7a1a9cb8adb8c74c097263c2c9f8fff05d4cb4772a5dbbeb5a28c6ab231e3a8f"
+    },
+    {
+      "path": "dist/studio.css",
+      "size_bytes": 51710,
+      "sha256": "b5fbe198c15fd1149510ded0f7f8a5099e9d8c8140b41e130098eac468630c4b"
+    },
+    {
+      "path": "dist/studio.js",
+      "size_bytes": 38598,
+      "sha256": "13166841790a9462dd4a41707128eb301788e6b66a5c8d527d23a81d8bbbf0aa"
+    },
+    {
+      "path": "dist/suggestion-ui.js",
+      "size_bytes": 1700,
+      "sha256": "fe37ecc5d300b1b700c9bb1cbef753456835babd90266756005e3b956043aca9"
+    },
+    {
+      "path": "dist/syntax-core.js",
+      "size_bytes": 31373,
+      "sha256": "4ec65296f4e650a7ba1ad7bffd704480b4e44edf6532f78d23319f9fc4e7521c"
+    },
+    {
+      "path": "dist/syntax-stage-a-review.html",
+      "size_bytes": 66661,
+      "sha256": "e4a519f9e10d44168b48b8ad6fb8457802eba7a93bae38aa70980a959580f8c9"
+    },
+    {
+      "path": "dist/table-controls.js",
+      "size_bytes": 9089,
+      "sha256": "9a60910bb10c0adc22e9de7de56158946bb419ae124af9433c396d2ae845205e"
+    },
+    {
+      "path": "dist/table-data.js",
+      "size_bytes": 1143,
+      "sha256": "4ec4537c35c72ef13d8a398b1033c1018435ff8222cd70edb5292e0415e0887b"
+    },
+    {
+      "path": "dist/table-pagination.js",
+      "size_bytes": 2563,
+      "sha256": "e4b4d29b3e9c8a636ecdb7920442fb2c0f9b1c2551edfba8061100bc8e4b44f4"
+    },
+    {
+      "path": "dist/workflow-controls.js",
+      "size_bytes": 3422,
+      "sha256": "33b6ab1c09274e1fd2d92063b18395bd71ea4b9ee259542fa9e893bbf328f894"
+    },
+    {
+      "path": "dist/workspace-backup.js",
+      "size_bytes": 8847,
+      "sha256": "20f20261da49e0e35a9f5457b18f8dbe3310812e37a83146ed723e9439fde95d"
+    },
+    {
+      "path": "dist/workspace-core.js",
+      "size_bytes": 3498,
+      "sha256": "892b4d498561988a8ea725a96a2ff215d1d3264ac5ed593493dfda32240151e8"
+    },
+    {
+      "path": "docs/LEGACY-README.md",
+      "size_bytes": 29687,
+      "sha256": "b873d4f7c95384c79ed222b2ee4308c5465b358c89cf0b924ad611feb2be937d"
+    },
+    {
+      "path": "docs/V46-IMPLEMENTATION-AND-LIMITS.md",
+      "size_bytes": 4569,
+      "sha256": "776c267e59ec8dc418e11798b2c4ebdcb528c834fd355af2493b272d0e6b95ae"
+    },
+    {
+      "path": "docs/V47-MIGRATION-AND-LIMITS.md",
+      "size_bytes": 8356,
+      "sha256": "3aca9ed22b5d60bf23481d210bb385f43e3e0241b780ff2fefc4fc2461eca94e"
+    },
+    {
+      "path": "docs/syntax/STAGE-A-BROWSER-REPORT.md",
+      "size_bytes": 3835,
+      "sha256": "9c6a762861ff7e8710c51bd4d20a796ba0938ab2c6da530c37f5e7596293d10e"
+    },
+    {
+      "path": "docs/syntax/STAGE-A-CHANGELOG.md",
+      "size_bytes": 2327,
+      "sha256": "d9830b45f41cef6c765784b4d50ba6bf2f49b372c2ec001460afb8b09fa95aec"
+    },
+    {
+      "path": "docs/syntax/STAGE-A-RESPONSIVE-EVIDENCE.json",
+      "size_bytes": 2621,
+      "sha256": "7168e682f8cee9f2dc5f43370af6871a9a3ab2c606dfe46edeaabfed5b4cc116"
+    },
+    {
+      "path": "docs/syntax/STAGE-A-SCHEMA-REVIEW.md",
+      "size_bytes": 20434,
+      "sha256": "05348cfbd367cfd15842f9d679c9587536c01e77cbd04384c07dd2fe5705d827"
+    },
+    {
+      "path": "docs/syntax/STAGE-A-TEST-RESULTS.json",
+      "size_bytes": 407,
+      "sha256": "6b886404fccab7e7804b6c94538717c66ccafc09bf27e0562de04d20ea677bbf"
+    },
+    {
+      "path": "docs/syntax/STAGE-B-BROWSER-QA.json",
+      "size_bytes": 2849,
+      "sha256": "36810dc4efe119fca9dc67ff6297ddb8be606c471dac5f78af2fcb359a3df15d"
+    },
+    {
+      "path": "docs/syntax/STAGE-B-IMPLEMENTATION-AND-LIMITS.md",
+      "size_bytes": 7889,
+      "sha256": "35fd79ffd730aee3ea96f9801e9c4be5783dbd541241e05ba728173c164c3aa5"
+    },
+    {
+      "path": "docs/syntax/STAGE-C-BROWSER-QA.json",
+      "size_bytes": 3179,
+      "sha256": "bbc46ff6dc8d8d2730d98dd373e9aebb1cd3892c19861b752b412b2bbbfb77d6"
+    },
+    {
+      "path": "docs/syntax/STAGE-C-IMPLEMENTATION-AND-LIMITS.md",
+      "size_bytes": 8021,
+      "sha256": "c8ced84a6e1e66ed9fb44942fa4c1f6e960683183e0f3ae8678368daef5b64e9"
+    },
+    {
+      "path": "docs/syntax/STAGE-D-BROWSER-QA.json",
+      "size_bytes": 3310,
+      "sha256": "c43f39fcc64214721b8c7356a1d43ebbbf940ae5fd823ac6a4b27950289305cb"
+    },
+    {
+      "path": "docs/syntax/STAGE-D-IMPLEMENTATION-AND-LIMITS.md",
+      "size_bytes": 11122,
+      "sha256": "85a3bebd28b3aa72a1db25748f9d87d06311238db0401bbe676979437ae31e65"
+    },
+    {
+      "path": "docs/syntax/STAGE-E-IMPLEMENTATION-AND-LIMITS.md",
+      "size_bytes": 4965,
+      "sha256": "b04504fcbc38f3ffd824b24d352948eba241dbcfcd1a511185190b663d254771"
+    },
+    {
+      "path": "docs/syntax/STAGE-F-BROWSER-QA.json",
+      "size_bytes": 4437,
+      "sha256": "96d23405d611c121ea0c4a54f24f63b3e6d7883399d697d7bba4969a41dbd12e"
+    },
+    {
+      "path": "docs/syntax/STAGE-F-IMPLEMENTATION-AND-LIMITS.md",
+      "size_bytes": 8005,
+      "sha256": "355c9c06ecee2c41f076a2ff1e6ba9baf377dc5b945af633d01cf534d5bccccb"
+    },
+    {
+      "path": "docs/syntax/V47-BASELINE-FINGERPRINT.json",
+      "size_bytes": 7658,
+      "sha256": "807152f7c6b44427a1628a94452fef8f3f2d876617efd04273f2443628bd67d0"
+    },
+    {
+      "path": "docs/syntax/review/Conlang-Studio-Syntax-Stage-A-Review.html",
+      "size_bytes": 66661,
+      "sha256": "e4a519f9e10d44168b48b8ad6fb8457802eba7a93bae38aa70980a959580f8c9"
+    },
+    {
+      "path": "frontend/analysis-drafts.ts",
+      "size_bytes": 1826,
+      "sha256": "a67be393b99f94a26cc05c248e4815e38a48565797421039d58dfb67c0bdc70a"
+    },
+    {
+      "path": "frontend/analysis-panel.tsx",
+      "size_bytes": 25088,
+      "sha256": "4ad08ab8b8773d713badaa88293954e08f699b57cae6f1ca8a73eef252b5d70b"
+    },
+    {
+      "path": "frontend/env.d.ts",
+      "size_bytes": 38,
+      "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+    },
+    {
+      "path": "frontend/feature-drafts.ts",
+      "size_bytes": 1103,
+      "sha256": "baf83036535bea2eb4ed11b7390c118f25be6a1ff9bcbbf619a117a3e17a08ea"
+    },
+    {
+      "path": "frontend/feature-requirements.tsx",
+      "size_bytes": 3014,
+      "sha256": "6a8b847e39a29f27099f091d36578a2f85af334ecd84fda9cbe0f792751fb8c7"
+    },
+    {
+      "path": "frontend/lexicon-model.ts",
+      "size_bytes": 775,
+      "sha256": "6c3d89ad6f1f67eeb33914c0d8f7ba998ebc23ec203d1fa71e9f99b5ecba9e7a"
+    },
+    {
+      "path": "frontend/main.tsx",
+      "size_bytes": 25199,
+      "sha256": "40880e94ef54ac9c6fd18a632ea31bd5ef9a0b5ddda72f67a204795016638967"
+    },
+    {
+      "path": "frontend/predicate-frames.tsx",
+      "size_bytes": 16545,
+      "sha256": "49e33b257ac6c6db095a84fac5c65dd17133231cb56b5ec0a1dcb8282fe7bfb5"
+    },
+    {
+      "path": "frontend/studio.css",
+      "size_bytes": 43895,
+      "sha256": "6a0c0e86c607a04a58218109196879fa6878f40e42ade88db5e5fcd12fc9e84a"
+    },
+    {
+      "path": "frontend/syntax-checks.tsx",
+      "size_bytes": 6647,
+      "sha256": "63399ce65556ca832ba53131f57fc5847c12b895ddbc9c5e2ef7490b44e73398"
+    },
+    {
+      "path": "frontend/syntax-dialog.tsx",
+      "size_bytes": 1391,
+      "sha256": "69a969575b1b5d17a8e9f2c3e23c0716ac3e0d78dc8acf1fba6ac742f247f2e0"
+    },
+    {
+      "path": "frontend/syntax-drafts.ts",
+      "size_bytes": 1393,
+      "sha256": "18c63668548003179ec5a57452bfadfca2713dee704ac3652176e803242e779d"
+    },
+    {
+      "path": "frontend/syntax-panel.tsx",
+      "size_bytes": 29231,
+      "sha256": "b2614ecf2a67d1859e8b69a45c161e7471cdcd007b42e635f6a31f6f264e9a17"
+    },
+    {
+      "path": "frontend/types.ts",
+      "size_bytes": 3381,
+      "sha256": "130a91d515f7bf22cad4b2ede16a7d0e6381c7c5089e89af18514f3aea8c4ccf"
+    },
+    {
+      "path": "package-lock.json",
+      "size_bytes": 100350,
+      "sha256": "2711d1295460647a357e8a44393f4cb88b66c7d74ed45e942ec1c42b53727c89"
+    },
+    {
+      "path": "package.json",
+      "size_bytes": 1954,
+      "sha256": "01257706d6f036dac984ded867746213162ff289d3684e69aa72a424183b347f"
+    },
+    {
+      "path": "qa/v46-browser.json",
+      "size_bytes": 5006,
+      "sha256": "9a636d4f65ad816445c57f3ca81fa02e541d4dba7128e4f5edbaeac5f9d714e7"
+    },
+    {
+      "path": "qa/v47-browser.json",
+      "size_bytes": 4712,
+      "sha256": "c632dbdd4b55a20eb34c00fd65552cd51d16d0896e34acef780e895f64877f54"
+    },
+    {
+      "path": "qa/v47-protected-baseline.json",
+      "size_bytes": 4788,
+      "sha256": "20d36fdc0b8681acf03e50bb871764e9d87b65eff9a0bca13a69253d5c7d0d8e"
+    },
+    {
+      "path": "qa/v47-responsive.json",
+      "size_bytes": 4183,
+      "sha256": "6366c420ad588d02f5d18d475d27a5781b0de4c6b4c5c0ecea526e91bc9e8820"
+    },
+    {
+      "path": "scripts/attach-modern.mjs",
+      "size_bytes": 707,
+      "sha256": "f7b8fc0254c5cf28d40f43f63a6496b7cb6e4bac97c881bf9c75414799c5137d"
+    },
+    {
+      "path": "scripts/build-syntax-review.mjs",
+      "size_bytes": 17148,
+      "sha256": "377748c97eb3cddfc75446f04691c806849e4dbc7dca881be242c5a6fe784529"
+    },
+    {
+      "path": "scripts/bundle-application.mjs",
+      "size_bytes": 938,
+      "sha256": "5f2bfcad665a1374a1569541b3307130cb5817a943454a89cc58a47da7f20ab6"
+    },
+    {
+      "path": "scripts/check-release-evidence.mjs",
+      "size_bytes": 1586,
+      "sha256": "5dd5e0fb3602a0756ff33f833a44434f9ee80458accb285d882bea404914aeab"
+    },
+    {
+      "path": "scripts/check-syntax-release-evidence.mjs",
+      "size_bytes": 1124,
+      "sha256": "e7b02393c535dd0dd40fd6162a35fe9a9d565a219d79981a2a1f75cc770ef51b"
+    },
+    {
+      "path": "scripts/export-standalone.mjs",
+      "size_bytes": 1817,
+      "sha256": "2c8955432cae4d28160e2bbb647924becb256cf9e279f409e9d9b243325ee436"
+    },
+    {
+      "path": "scripts/serve.mjs",
+      "size_bytes": 2748,
+      "sha256": "855ec8890443bcf7668d1ec1f4c7c8f821fd3313d8d8b16b2366855a1b0bd941"
+    },
+    {
+      "path": "scripts/smoke-static.mjs",
+      "size_bytes": 2088,
+      "sha256": "577399481000ad834fcf2cd920463fc4ef21c6151c18a8516a03e0e5275affd9"
+    },
+    {
+      "path": "scripts/sync-docs.mjs",
+      "size_bytes": 511,
+      "sha256": "87c1ecb8615b0ff0c216951ba42b603a45913ee538df6b4c48d7533fc12630b8"
+    },
+    {
+      "path": "styles/atelier.css",
+      "size_bytes": 22682,
+      "sha256": "98e3abf840ee04604378c55ff4a47d5cb5d149bb87114b1545cddf9b00f74de5"
+    },
+    {
+      "path": "styles/frequency-editor.css",
+      "size_bytes": 161,
+      "sha256": "011e942747309c650afdb41d8ea4bed3839dd2137f044ff3888ca8e66344b2e1"
+    },
+    {
+      "path": "syntax/checks.cjs",
+      "size_bytes": 7036,
+      "sha256": "01bf5f27b9aea965571b6647fdd5b31db215435e136d85934a71acc1c47a7a35"
+    },
+    {
+      "path": "syntax/contract.cjs",
+      "size_bytes": 18957,
+      "sha256": "c369e685d263a569dc1dc3268a8db0457964d00687280ae816f3b5640b79778b"
+    },
+    {
+      "path": "syntax/core.cjs",
+      "size_bytes": 11083,
+      "sha256": "b23fca88ae8069abc26f899ab057626de3fbd8c2cf3c7eb4199fbe7ccb3592ab"
+    },
+    {
+      "path": "syntax/feature-links.cjs",
+      "size_bytes": 2310,
+      "sha256": "2cb4203fcb30424c5c0196bd76b33e0356d7002fa3be63edcbdcf24c2ab11d58"
+    },
+    {
+      "path": "syntax/make-fixtures.cjs",
+      "size_bytes": 5592,
+      "sha256": "48d93b23083fe770b72eecc0d5c4502430e99a4fc6a256a2774e51bcb84ce311"
+    },
+    {
+      "path": "syntax/model.ts",
+      "size_bytes": 2628,
+      "sha256": "5c55f287fe829758b29b33bd9c504115f4211a9b2e3a00ab8e24a0f5264df0f6"
+    },
+    {
+      "path": "syntax/test-harness.cjs",
+      "size_bytes": 1601,
+      "sha256": "6f9e4dbae590ca1b08f5e5dfa20dd176bb92fc9bcaf961e58e9becde162208fb"
+    },
+    {
+      "path": "syntax/tsconfig.json",
+      "size_bytes": 54,
+      "sha256": "cc74f96c26bcd6ac67a6bf96ac768b94edc3d26416ca96a47460e79f7fb080e4"
+    },
+    {
+      "path": "tests/addition-review.cjs",
+      "size_bytes": 12689,
+      "sha256": "39d26757514b1d8dc3c1702d35e9d8db4e23fd9d906f169e4b05ede49324fb07"
+    },
+    {
+      "path": "tests/assignment-frequencies.cjs",
+      "size_bytes": 6703,
+      "sha256": "f383e7f3cdba597672e12bee7b56db1729622bb45fb5c6104babb7ba89414223"
+    },
+    {
+      "path": "tests/audit-regressions.cjs",
+      "size_bytes": 5836,
+      "sha256": "c6c647d35b9d6c70ba47335a06b3916aa51f610d2271d6d639b00d4cd7b03082"
+    },
+    {
+      "path": "tests/browser-events.cjs",
+      "size_bytes": 1362,
+      "sha256": "fa9ab5940f4dc57532f29b475b8d12547529ecf301e851f43c00c8db6afe5143"
+    },
+    {
+      "path": "tests/browser-semantic-regressions.mjs",
+      "size_bytes": 7868,
+      "sha256": "01764f72fc794da32a29896f898ec20f4ee5a778c2e44f56d5f7898aa3831273"
+    },
+    {
+      "path": "tests/bulk-actions.cjs",
+      "size_bytes": 2775,
+      "sha256": "aa2d9322db4fb0648da2f33f84c87ffa3651cdf33292ee4f5b0ce0558d4579df"
+    },
+    {
+      "path": "tests/composition.cjs",
+      "size_bytes": 4814,
+      "sha256": "7652b13809c3c55a00549b4403b0acbaa39892b5d68afa01e15feb4cfc70e899"
+    },
+    {
+      "path": "tests/fixtures/syntax/candidate-not-for-import.json",
+      "size_bytes": 47040,
+      "sha256": "8ba8ca2c4eec709ba56e46907213b80483b8df48be9cf330b4263fa02ace38a7"
+    },
+    {
+      "path": "tests/fixtures/syntax/v47-nonproduction-backup.json",
+      "size_bytes": 38195,
+      "sha256": "7133505a179464988d6965a48ce97392016cbe4fde24c1044fdbd4f6edd3712f"
+    },
+    {
+      "path": "tests/formation-profiles.cjs",
+      "size_bytes": 5106,
+      "sha256": "c9787dcb4e70b00eff0af68edb1f6000e8ccf384c300dce2ee4148deb2e90858"
+    },
+    {
+      "path": "tests/generation-review.cjs",
+      "size_bytes": 5391,
+      "sha256": "f045138bc40af049e7bacc4e02a5ba114dd5f056a6080606ee344c765a1bfbe1"
+    },
+    {
+      "path": "tests/import.cjs",
+      "size_bytes": 16202,
+      "sha256": "5616eb140819ff81976e910c7dec85c33a521a3e0fd09bc1439369a369e7fe97"
+    },
+    {
+      "path": "tests/lexical-suggestions.cjs",
+      "size_bytes": 3316,
+      "sha256": "6f9e7d7407cc87cd0dbb95d9685d1856b1e605b250d31d316f1bdd4e53cc9e11"
+    },
+    {
+      "path": "tests/lexicon-transfer.cjs",
+      "size_bytes": 6743,
+      "sha256": "0d8432005ac4f47bc4b1204dba0a20ff70a036d5232fa8ba8f34f8d3bdd25c2d"
+    },
+    {
+      "path": "tests/linguistics.cjs",
+      "size_bytes": 3172,
+      "sha256": "2da62d7343ad9f0938d4c7c1845cf2d1fc0789436f53c67296195b2a51b139ff"
+    },
+    {
+      "path": "tests/modern-ui.cjs",
+      "size_bytes": 3907,
+      "sha256": "f48e628d03d09482b6159149a143f17493dc4b03afcb0bee7b2ec44989c31a30"
+    },
+    {
+      "path": "tests/morpheme-links.cjs",
+      "size_bytes": 4759,
+      "sha256": "890a71b7662db8c140f41c8cc8d66d650a6fb7697f1e7c5e3f7e61104a6d0095"
+    },
+    {
+      "path": "tests/morphology.cjs",
+      "size_bytes": 4186,
+      "sha256": "0abbbece5f78de7b19c0d85da61927c36c0912e188add84edfa3d857ab5a562a"
+    },
+    {
+      "path": "tests/orthography.cjs",
+      "size_bytes": 2346,
+      "sha256": "79d52448b3cccfe55f94e1b5bdf0bb4e001d5407b3bc741b49cb33fa9e7cb69a"
+    },
+    {
+      "path": "tests/persistence.cjs",
+      "size_bytes": 1976,
+      "sha256": "13d29179190c5a3fa99c33432ffa23a423403fa59a635afbf314bb3a6ccbcb6b"
+    },
+    {
+      "path": "tests/proposal-contract.cjs",
+      "size_bytes": 8373,
+      "sha256": "22d5bc3e8ebc2d2abf107b782c70ac1be89effe7e4dc8a5f8926f4ec32585448"
+    },
+    {
+      "path": "tests/randomization.cjs",
+      "size_bytes": 4137,
+      "sha256": "19177b719db6c476625c9d6c0b48f471e9bf5304b01f68113922173cb43f14fb"
+    },
+    {
+      "path": "tests/release-stabilization.cjs",
+      "size_bytes": 3588,
+      "sha256": "5e455df4c330ba6cff1d39ade1e3d133d28e4def943b41592e3d97dc955ebada"
+    },
+    {
+      "path": "tests/removal.cjs",
+      "size_bytes": 5374,
+      "sha256": "af9bfb98d0f4fdc4c76ce328a929ffac95105a9a49569348cf4b91d5cccceb27"
+    },
+    {
+      "path": "tests/repeats.cjs",
+      "size_bytes": 3123,
+      "sha256": "8bff02f71399d3c1705313ece645823df81f5c47b310a43841117c4f53ac8359"
+    },
+    {
+      "path": "tests/run-all.mjs",
+      "size_bytes": 506,
+      "sha256": "86ade37c00f7007541654f8db5cc78bcc1be3812651a657f623aad0f91253690"
+    },
+    {
+      "path": "tests/semantic-compatibility.cjs",
+      "size_bytes": 4950,
+      "sha256": "4c9925d7d4cc0e7f1fe6ef0a133b7f6dfa5783d0d4f52d3b243daf129b1b562b"
+    },
+    {
+      "path": "tests/semantic-pagination.cjs",
+      "size_bytes": 1485,
+      "sha256": "1e948dad99fefd8c1298b9661b97512a8f8f21e119c8ee6631e53b403df5831e"
+    },
+    {
+      "path": "tests/semantics.cjs",
+      "size_bytes": 11356,
+      "sha256": "6cb516de775c7a7806a78a2aabbf36f5aa1807b2ec9da376654ccc5e3b65fb57"
+    },
+    {
+      "path": "tests/sounds.cjs",
+      "size_bytes": 4304,
+      "sha256": "de4d4d36efd19b756a987c7534072106724c18470ea1fab3792af66aa357f213"
+    },
+    {
+      "path": "tests/statistics.cjs",
+      "size_bytes": 1029,
+      "sha256": "dcda2c60392eb1319beebd0c82d1cbd815a8d32b18344c26a4857e5eb3af452b"
+    },
+    {
+      "path": "tests/studio.cjs",
+      "size_bytes": 4359,
+      "sha256": "a832d6148418f09e4019873eddb34fb47ad58e86f32732e92075f5f933bb379e"
+    },
+    {
+      "path": "tests/syntax-stage-a.cjs",
+      "size_bytes": 8685,
+      "sha256": "b9a357c08a94ecff9170ca4a166568d36c37d0257f9a9e956f0051ae635f9168"
+    },
+    {
+      "path": "tests/syntax-stage-b.cjs",
+      "size_bytes": 8175,
+      "sha256": "ccf90ed76d95ec1e5d654888db254c0529b3509813cf3004a17102a2329c8f38"
+    },
+    {
+      "path": "tests/syntax-stage-c.cjs",
+      "size_bytes": 7977,
+      "sha256": "026d2b7b203574a824bb4735ae4f69124b095e0dec79a4626b165043c1cd28ba"
+    },
+    {
+      "path": "tests/syntax-stage-d.cjs",
+      "size_bytes": 8039,
+      "sha256": "20fdf8ffebd9eab308fd2a9c8431a58c6b67195413f83eb53a6dafc5402a8593"
+    },
+    {
+      "path": "tests/syntax-stage-e.cjs",
+      "size_bytes": 8970,
+      "sha256": "7f39741113a91a7e8721e3847d4fa1f7a96c48a914920816579b1058e75d70d9"
+    },
+    {
+      "path": "tests/syntax-stage-f.cjs",
+      "size_bytes": 4445,
+      "sha256": "3c0c6eb1bf497c023781c2306c19451bbc4dea73e5fcf82c564e2288e61f2e93"
+    },
+    {
+      "path": "tests/tables.cjs",
+      "size_bytes": 1117,
+      "sha256": "0386faec07818e79464fbac50a103e09f03d9848f37c7679b9552bd6aeb24916"
+    },
+    {
+      "path": "tests/typed-pairing.cjs",
+      "size_bytes": 3167,
+      "sha256": "ed08f00d4108de12f2f19c3d41165e3c94aa1807025e357ea9c6ca27bfa7623f"
+    },
+    {
+      "path": "tsconfig.json",
+      "size_bytes": 276,
+      "sha256": "d06da891e408c2960ab1d38d1138bd8a9384eb91d60b75b0fbc642c4ad275e5d"
+    },
+    {
+      "path": "ui/atelier-controls.js",
+      "size_bytes": 1470,
+      "sha256": "fcb09e333724dfe1489d7656d51a20fa4f45b1d69d97d4604d48ae0598855f7c"
+    },
+    {
+      "path": "ui/legacy-bridge.js",
+      "size_bytes": 6476,
+      "sha256": "44ef36d28d56bbc1eeea08043dd08e717763179fe04fd33d0467c4e1f2d008bc"
+    },
+    {
+      "path": "ui/shell.html",
+      "size_bytes": 16277,
+      "sha256": "13922db5636ff586f2fcafc08b584bc0af3bb2840358a9581d9bc664dc3eb214"
+    },
+    {
+      "path": "vite.config.mjs",
+      "size_bytes": 399,
+      "sha256": "b2e28a6f97baa3fbbc072ca591f93e2ed804ad5c46cfb3faae614432692c3291"
+    }
+  ]
+}

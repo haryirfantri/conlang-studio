@@ -1,0 +1,48 @@
+const assert=require('node:assert/strict');
+const Addition=require('../dist/addition-review.js');
+const Semantics=require('../dist/semantics.js');
+const Workspace=require('../dist/workspace-core.js');
+
+let id=0;
+const uid=()=>`typed-${++id}`;
+const create=()=>({id:'test',words:[],vocabulary:{...Semantics.starterSettings(),sources:['lexicalCore','grammarCore']}});
+const forms=Array.from({length:15},(_,i)=>({id:`form-${i}`,text:`ka${i}`,phonetic:`ka${i}`}));
+const grammar=language=>Semantics.coverage(language).filter(c=>c.source==='catalogGrammar');
+const source=create();
+const opts={uid,rng:()=>0,allowDrafts:true};
+assert.equal(Semantics.eligibleConcepts(source,{type:'suffix'}).length,11);
+
+const affixes=Addition.ingestGenerated(source,forms,{...opts,type:'suffix',destination:'dictionary'});
+assert.deepEqual(source,create(),'a pairing preview cannot mutate the source workspace');
+assert.equal(affixes.bankAdded,11);
+assert.equal(affixes.lexiconAdded,0);
+assert.equal(affixes.drafted,4);
+assert.equal(affixes.pairings.length,15);
+assert.ok(affixes.language.studio.bank.every(record=>record.type==='suffix'&&!record.canStandAlone));
+assert.equal(grammar(affixes.language).filter(c=>c.bank.length&&!c.lexicon.length).length,11);
+const retry=Addition.ingestGenerated(affixes.language,forms,opts);
+assert.equal(retry.lexiconAdded,0,'a root retry cannot promote previously saved suffixes');
+assert.deepEqual(retry.language,affixes.language);
+const draft=Addition.drafts(affixes.language)[0];
+const restored=Workspace.unpack(JSON.stringify(Workspace.pack({languages:[affixes.language]}))).languages[0];
+Addition.validateLanguage(restored);
+const completed=Addition.completeDraft(restored,draft.id,{meaning:'A grammatical function',notes:'',pos:'particle'},{uid});
+assert.equal(completed.lexiconAdded,0);
+assert.equal(completed.language.studio.bank.at(-1).type,'suffix');
+assert.equal(Addition.ingestGenerated(completed.language,forms,opts).lexiconAdded,0);
+
+const particles=Addition.ingestGenerated(source,forms.slice(0,2),{...opts,type:'particle',pool:'grammar',canStandAlone:true});
+assert.equal(particles.lexiconAdded,2);
+assert.ok(particles.language.studio.bank.every(record=>record.type==='particle'&&record.canStandAlone));
+assert.ok(particles.language.words.every(record=>record.senses[0].conceptId.startsWith('G-')));
+const roots=Addition.ingestGenerated(source,forms.slice(0,1),opts);
+assert.equal(roots.language.studio.bank[0].type,'root');
+assert.ok(!roots.language.words[0].senses[0].conceptId.startsWith('G-'));
+const exact=Addition.ingestGenerated(source,[forms[0],{...forms[0],id:'second'}],{...opts,type:'prefix'});
+assert.equal(exact.queued,1);
+assert.equal(exact.language.additionReview.pending[0].proposed.type,'prefix');
+assert.deepEqual(Addition.ingestGenerated(exact.language,[{...forms[0],id:'second'}],opts).language,exact.language);
+const reuse=create();
+reuse.vocabulary.allowCovered=true;
+assert.equal(Addition.ingestGenerated(reuse,forms,{...opts,type:'prefix'}).drafted,4);
+console.log('Typed bulk pairing preserves root defaults, reserves distinct grammar concepts, protects bank-only affixes, and retains draft and match types.');

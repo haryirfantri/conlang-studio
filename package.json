@@ -1,0 +1,45 @@
+{
+  "name": "conlang-studio",
+  "private": true,
+  "scripts": {
+    "build:frequency-css": "tailwindcss -i styles/frequency-editor.css -o dist/frequency-editor.css --minify",
+    "build": "npm run build:legacy && vite build && node scripts/attach-modern.mjs",
+    "build:atelier-css": "tailwindcss -i styles/atelier.css -o dist/atelier.css --minify",
+    "build:atelier-js": "esbuild ui/atelier-controls.js --bundle --minify --legal-comments=external --outfile=dist/atelier-controls.js",
+    "test": "node tests/run-all.mjs",
+    "build:docs": "node scripts/sync-docs.mjs",
+    "check:release": "node scripts/check-release-evidence.mjs",
+    "build:app": "node scripts/bundle-application.mjs",
+    "build:legacy": "npm run build:docs && npm run build:frequency-css && npm run build:atelier-css && npm run build:atelier-js && npm run build:syntax && npm run build:app",
+    "typecheck": "tsc --noEmit",
+    "build:syntax": "esbuild syntax/core.cjs --bundle --format=iife --global-name=SyntaxCore --target=es2022 --minify --outfile=dist/syntax-core.js",
+    "check:syntax-release": "node scripts/check-syntax-release-evidence.mjs",
+    "start": "node --env-file-if-exists=.env scripts/serve.mjs",
+    "preview": "npm run start",
+    "dev": "npm run build && npm run start",
+    "check:static": "node scripts/smoke-static.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "esbuild": "0.28.2",
+    "flowbite": "4.0.2",
+    "tailwindcss": "4.3.5",
+    "vite": "8.3.8",
+    "@vitejs/plugin-react": "6.3.0",
+    "typescript": "7.0.2",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-aria-components": "1.22.1",
+    "@tanstack/react-table": "8.21.3",
+    "lucide-react": "0.468.0"
+  },
+  "version": "52.0.0",
+  "description": "Browser-local conlang workbench, exported from published Version 52",
+  "engines": {
+    "node": ">=24 <25"
+  }
+}

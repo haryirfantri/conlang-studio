@@ -1,0 +1,99 @@
+{
+  "stage": "C",
+  "preview_version": 49,
+  "publication_authorized": false,
+  "source_digest": "0d4e4acce7e425728d5074531847e7978cb5e1c3c41e52da95c5d353818365a6",
+  "scope": "Stage C milestone evidence; Stage F release gate remains open",
+  "automated_suites": 33,
+  "checks": {
+    "phrase_crud": {
+      "status": "PASS",
+      "evidence": "Created Unicode flexible/discontinuous phrase, edited slot order, refreshed; stable head identity retained."
+    },
+    "contrasting_constructions": {
+      "status": "PASS",
+      "evidence": "Created two custom constructions linked to one phrase, with distinct conditions; no fixed SVO/SOV requirement."
+    },
+    "crosslinks": {
+      "status": "PASS",
+      "evidence": "Construction to phrase and reverse navigation selected the target records."
+    },
+    "dependent_removal": {
+      "status": "PASS",
+      "evidence": "Cancel retained data; explicit removal named both construction dependents and marked them needs-review."
+    },
+    "repair": {
+      "status": "PASS",
+      "evidence": "Active save with unresolved pattern rejected; explicit link removal allowed saving Active."
+    },
+    "recovery": {
+      "status": "PASS",
+      "evidence": "Named checkpoint restored the phrase, its reordered head and both construction links."
+    },
+    "browser_export_merge": {
+      "status": "PASS",
+      "evidence": "Downloaded authored workspace, Add as copies, downloaded again; root/slot/head/construction references validated and legacy Grammar/order matched."
+    },
+    "full_replace": {
+      "status": "PASS",
+      "evidence": "Explicit Replace workspace of exported two-language backup succeeded with recovery checkpoint."
+    },
+    "keyboard_guard": {
+      "status": "PASS",
+      "evidence": "Escape dirty draft prompted; declining preserved text; clean Escape closed with opener focus restored."
+    },
+    "mobile_edit": {
+      "status": "PASS",
+      "evidence": "320px phrase editor successfully saved two designated heads in original language."
+    },
+    "module_smoke": {
+      "status": "PASS",
+      "evidence": "All nine other module headings rendered; final console contained no application errors."
+    }
+  },
+  "widths": [
+    {
+      "requested": 320,
+      "clientWidth": 305,
+      "scrollWidth": 305
+    },
+    {
+      "requested": 375,
+      "clientWidth": 360,
+      "scrollWidth": 360
+    },
+    {
+      "requested": 768,
+      "clientWidth": 753,
+      "scrollWidth": 753
+    },
+    {
+      "requested": 1024,
+      "clientWidth": 1009,
+      "scrollWidth": 1009
+    },
+    {
+      "requested": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425
+    }
+  ],
+  "mobile_dialogs": {
+    "phrase": {
+      "clientWidth": 254,
+      "scrollWidth": 254
+    },
+    "construction": {
+      "clientWidth": 254,
+      "scrollWidth": 254
+    }
+  },
+  "standalone_sha256": "a25b18d48710d02366d20e0b4623f170dfa61a75d21cac5299ea3b209d14b2de",
+  "test_backup_sha256": "51527973043f390ec94d775a0a7617a964fb97c33bd106800dee59d847352257",
+  "not_claimed": [
+    "Publication approval",
+    "Full Stage F browser matrix",
+    "Accessibility certification",
+    "Large-data browser performance"
+  ]
+}

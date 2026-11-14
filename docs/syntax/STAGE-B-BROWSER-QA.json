@@ -1,0 +1,93 @@
+{
+  "stage": "B",
+  "preview_version": 48,
+  "publication_authorized": false,
+  "source_digest": "83657544d3e5bafef6464f6c19d6f853a03bfebf84ea98b7fd369899c8de882c",
+  "scope": "Stage B milestone evidence, not the Stage F release gate",
+  "checks": {
+    "crud_persistence": {
+      "status": "PASS",
+      "evidence": "Created Unicode category, relation and optional linked pattern; edited category; refresh retained records."
+    },
+    "removal_recovery": {
+      "status": "PASS",
+      "evidence": "Canceled removal; explicit removal marked dependent needs-review; named checkpoint restored category."
+    },
+    "import_merge": {
+      "status": "PASS",
+      "evidence": "Rich fixture added as copies; downloaded backup validated, all seven collection counts and Grammar/order preserved."
+    },
+    "replace": {
+      "status": "PASS",
+      "evidence": "Browser-exported backup restored through explicit Replace workspace."
+    },
+    "invalid_import": {
+      "status": "PASS",
+      "evidence": "Version99 rejected; visible current workspace unchanged."
+    },
+    "dirty_guard": {
+      "status": "PASS",
+      "evidence": "Declining discard retained unsaved text."
+    },
+    "mobile_relink": {
+      "status": "PASS",
+      "evidence": "Cleared an unresolved category in 320px editor and saved."
+    },
+    "routing": {
+      "status": "PASS",
+      "evidence": "Syntax views, reload, language switching, mobile menu and command search."
+    },
+    "module_smoke": {
+      "status": "PASS",
+      "evidence": "All nine other module headings rendered; no application console errors."
+    },
+    "contrast": {
+      "status": "PASS",
+      "evidence": "Inherited light sidebar text corrected; final slot-label color rgb(32,43,64)."
+    },
+    "cross_tab": {
+      "status": "PASS",
+      "evidence": "Existing newer-workspace notice appeared after iframe saved; reload read current data."
+    }
+  },
+  "widths": [
+    {
+      "requested": 320,
+      "clientWidth": 305,
+      "scrollWidth": 305
+    },
+    {
+      "requested": 375,
+      "clientWidth": 360,
+      "scrollWidth": 360
+    },
+    {
+      "requested": 768,
+      "clientWidth": 753,
+      "scrollWidth": 753
+    },
+    {
+      "requested": 1024,
+      "clientWidth": 1009,
+      "scrollWidth": 1009
+    },
+    {
+      "requested": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425
+    }
+  ],
+  "mobile_dialog": {
+    "clientWidth": 254,
+    "scrollWidth": 254,
+    "viewport": 305
+  },
+  "standalone_sha256": "833269ac93b7bcb680137159a6acdc7f9fbb46142877457e858d03a5c0c3c64f",
+  "test_backup_sha256": "f6376b9eec16b6ca95f9d2cce899e2917138f508becfcd97b6b1e73e8f49e954",
+  "not_claimed": [
+    "Stage F release approval",
+    "Full accessibility certification",
+    "Large collection browser performance",
+    "All legacy release-gate browser interaction cases"
+  ]
+}

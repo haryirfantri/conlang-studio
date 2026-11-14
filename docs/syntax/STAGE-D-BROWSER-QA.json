@@ -1,0 +1,95 @@
+{
+  "stage": "D",
+  "preview_version": 50,
+  "publication_authorized": false,
+  "source_digest": "082377a2dfee97b581dcd517ec0998ca8b247ef87eb98a18863e22aac2f5930a",
+  "scope": "Stage D milestone evidence, not Stage F release approval",
+  "automated_suites": 34,
+  "checks": {
+    "manual_crud": {
+      "status": "PASS",
+      "evidence": "Created anchored Unicode token, explicit word/sense link, omitted token and nested constituents; saved, refreshed and removed an annotation without deleting source records."
+    },
+    "shared_sources": {
+      "status": "PASS",
+      "evidence": "Grammar edit updated Syntax and flagged analyses; new source created in Syntax appeared in Grammar."
+    },
+    "stale_review": {
+      "status": "PASS",
+      "evidence": "Current-source acknowledgment preserved offsets and allowed reviewed save."
+    },
+    "word_removal": {
+      "status": "PASS",
+      "evidence": "Ten exact impacted references previewed; Cancel retained word; explicit retain preserved unresolved IDs; checkpoint recovered word."
+    },
+    "sense_removal": {
+      "status": "PASS",
+      "evidence": "Actual word editor secondary-sense removal previewed affected frames and analysis, then retained unresolved references."
+    },
+    "example_removal": {
+      "status": "PASS",
+      "evidence": "Canceled source removal; explicit removal left orphan analyses visible; checkpoint restored source."
+    },
+    "copy_import": {
+      "status": "PASS",
+      "evidence": "Actual exported JSON after Add as copies validated nested/source/word links, fresh signatures and missing-sense markers; Grammar/order/source text preserved."
+    },
+    "full_replace": {
+      "status": "PASS",
+      "evidence": "Explicit full replacement from exported workspace completed with recovery checkpoint."
+    },
+    "mobile_cycle": {
+      "status": "PASS",
+      "evidence": "320px editor rejected cyclic child link, then saved repaired links and notes."
+    },
+    "dirty_guard": {
+      "status": "PASS",
+      "evidence": "Declined Escape discard retained edited label; clean Escape closed."
+    },
+    "module_smoke": {
+      "status": "PASS",
+      "evidence": "All nine other destinations rendered their headings; final console had no application errors."
+    }
+  },
+  "widths": [
+    {
+      "requested": 320,
+      "clientWidth": 305,
+      "scrollWidth": 305
+    },
+    {
+      "requested": 375,
+      "clientWidth": 360,
+      "scrollWidth": 360
+    },
+    {
+      "requested": 768,
+      "clientWidth": 753,
+      "scrollWidth": 753
+    },
+    {
+      "requested": 1024,
+      "clientWidth": 1009,
+      "scrollWidth": 1009
+    },
+    {
+      "requested": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425
+    }
+  ],
+  "mobile_analysis_dialog": {
+    "clientWidth": 254,
+    "scrollWidth": 254
+  },
+  "standalone_sha256": "e394599b0671288fd1f8e8b043d0618f4b1ab529464379297313b0193820bf7f",
+  "final_backup_sha256": "45592452cf3169846187d2d150fd0bb6abf6e80c33048b565b2066f2bf0a42c7",
+  "copy_verification_sha256": "66a8036f6a7a3bdf0ddb2032da33f805724e8d1b9b461f2545c15abafd6cb55a",
+  "not_claimed": [
+    "Publication approval",
+    "Stage E predicate-frame editors",
+    "Stage F full browser regression matrix",
+    "Accessibility certification",
+    "Maximum-size browser performance"
+  ]
+}

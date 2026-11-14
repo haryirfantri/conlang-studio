@@ -1,0 +1,85 @@
+{
+  "stage": "F",
+  "preview_version": 52,
+  "baseline_version": 51,
+  "publication_authorized": false,
+  "release_approval": "pending user review",
+  "source_digest": "a886d63d30e8378c009edd5743de06a9d2914d743d3cbeb11ea7b0228196d386",
+  "automated_suites": 36,
+  "checks": {
+    "S-01": {
+      "status": "PASS",
+      "evidence": "Desktop Syntax checks route, keyboard execution and final nine-module heading smoke passed. Mobile drawer exposed all ten destinations."
+    },
+    "S-02": {
+      "status": "PASS",
+      "evidence": "No-Syntax empty language opened and returned no-syntax information; existing backup imported without forced Syntax defaults. Stage A/B migration regression suites passed."
+    },
+    "S-03": {
+      "status": "PASS",
+      "evidence": "Exact before/after browser export equality for Grammar prose; Stage A/B preservation assertions passed."
+    },
+    "S-04": {
+      "status": "PASS",
+      "evidence": "Exact browser export equality for custom order; legacy SOV/undefined/custom-order regression fixtures passed."
+    },
+    "S-05": {
+      "status": "PASS",
+      "evidence": "One shared example edited in Grammar appeared in Syntax with unchanged ID and explicit stale-source review; no duplicate source record."
+    },
+    "S-06": {
+      "status": "PASS",
+      "evidence": "Existing category/relation/clause/phrase/construction/frame/annotation CRUD and persistence suites A–E passed; imported records survived final-build reload."
+    },
+    "S-07": {
+      "status": "PASS",
+      "evidence": "Actual copied backup and dense-language imports validated with real import reader; full regression remapping and replacement fixtures passed."
+    },
+    "S-08": {
+      "status": "PASS",
+      "evidence": "Actual category removal listed three dependents; Cancel retained it, explicit removal preserved unresolved links, named checkpoint restored it. Existing word/sense/example/pattern impact suites passed."
+    },
+    "S-09": {
+      "status": "PASS",
+      "evidence": "Descriptive discourse pattern returned Not enough information; alternative orders, discontinuous phrases, optional/custom roles and undefined-category draft fixtures passed."
+    },
+    "S-10": {
+      "status": "PASS",
+      "evidence": "All 36 suites passed including morphology, sounds, orthography, semantics, lexicon, import and persistence. Final export protected domains exactly matched the pre-check snapshot."
+    },
+    "S-11": {
+      "status": "PASS",
+      "evidence": "Final checks/results browser interaction at 320/375/768/1024/1440 iframe widths; scrollWidth equalled clientWidth (305/360/753/1009/1425). Five screenshots saved; 320px Enter execution focused results without overflow."
+    },
+    "S-12": {
+      "status": "PASS",
+      "evidence": "Keyboard/result focus, native labels, announced focused errors, repaired forward/backward dialog Tab wrap, clean Escape and opener focus restoration passed. Measured text/button/focus contrast; reduced-motion CSS inspected. Limits documented; no WCAG certification claimed."
+    },
+    "S-13": {
+      "status": "PASS",
+      "evidence": "Unsupported Syntax version rejected in browser with unchanged-workspace notice; contradictory rule blocked with focused error; corrupt/cycle/dangling/rollback fixtures passed; actual named checkpoint restored removed category."
+    },
+    "S-14": {
+      "status": "PASS",
+      "evidence": "Deterministic tests cover all four user-facing outcome states; browser ordered pattern consistency, descriptive/analysis insufficiency and stale/unresolved evidence; unsupported parsing/realization always listed."
+    },
+    "S-15": {
+      "status": "PASS",
+      "evidence": "Production build and TypeScript check passed; Syntax final result and all nine other module headings loaded; no application-source console errors observed."
+    },
+    "S-16": {
+      "status": "PASS",
+      "evidence": "Preview-only source preparation and saved-version workflow. No deployment or publication operation; publication_authorized=false."
+    }
+  },
+  "limits": [
+    "Browser iframe widths; no physical-device audit.",
+    "Reduced-motion CSS inspected; OS preference not emulated.",
+    "No screen-reader or WCAG certification.",
+    "No sentence parsing, generation, slot inference or morphology realization."
+  ],
+  "performance": {
+    "fixture": "500 categories with long Unicode notes",
+    "observed_pure_check_ms": 17.1
+  }
+}

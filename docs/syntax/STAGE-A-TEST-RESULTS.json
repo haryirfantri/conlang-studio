@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-13",
+  "stage": "A",
+  "negativeFixtureCases": 28,
+  "legacyProsePreserved": true,
+  "legacyOrderPreserved": true,
+  "sharedExamplesPreserved": true,
+  "recoveryRoundtrip": true,
+  "corruptionQuarantined": true,
+  "failedWritePreserved": true,
+  "knownMergeGapConfirmed": true,
+  "performance": {
+    "clausePatterns": 500,
+    "validationMs": 9.33
+  },
+  "runtimeIntegration": false
+}

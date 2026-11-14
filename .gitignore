@@ -1,0 +1,19 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+coverage/
+.playwright/
+test-results/
+*.zip
+*.tar.gz
+# Browser workspaces and personal data must stay outside Git.
+private-data/
+backups/
+# dist contains editable classic-script source and required local assets.
+# Do not ignore or delete the whole dist directory.
+dist/syntax-*-qa.html
+dist/syntax-*-widths.html

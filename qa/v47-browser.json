@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-13",
+  "source_digest": "a3b36e8c3111cd2cd08376e208fd66ec7f435985075e4ff24956e9202b87f164",
+  "publication_authorized": false,
+  "environment": "Chrome cloud browser, managed local preview, disposable imported scale fixture; iframe viewport harness for responsive checks",
+  "checks": {
+    "pager_contrast": {
+      "status": "PASS",
+      "evidence": "Enabled retained-bank Last control measured RGB(32,43,64) on RGB(255,255,255); new React controls have separately scoped dark text on white and work through page 40."
+    },
+    "assignment_discard": {
+      "status": "PASS",
+      "evidence": "Edited prefix base 1→2. Canceling shell navigation retains 2 and assignments view. A second accepted transition reaches React Lexicon; no second confirm remains."
+    },
+    "bank_scale_selection": {
+      "status": "PASS",
+      "evidence": "Imported disposable 2000-word/2000-bank language through preview/add-as-copies. Retained bank renders 50 tbody rows; Last reaches audit1951 at page 40, retaining 50 selected off-page. React Lexicon renders 50 rows and 1016 table descendants."
+    },
+    "grammar_navigation_reload": {
+      "status": "PASS",
+      "evidence": "Combining-character and literal-text Grammar note retained through navigation to React Lexicon, browser Back and page reload."
+    },
+    "guarded_undo": {
+      "status": "PASS",
+      "evidence": "Checkpointed removal of the disposable Unicode lexical entry exposed Undo in the React shell; Undo restored form, IPA, literal meaning and custom random class; reload retained it."
+    },
+    "unicode_concept_picker": {
+      "status": "PASS",
+      "evidence": "Saved e-combining/ŋ̊ form, IPA and literal random class. Separately searched Night in the retained concept combobox, linked it to nara, added a definition and saved; React Lexicon displayed the Night link in regular monospace."
+    },
+    "routing": {
+      "status": "PASS",
+      "evidence": "All nine sections reached through the React rail or focus-managed mobile menu. Command search navigated to Grammar. Browser Back restored Grammar and reload resumed its URL."
+    },
+    "lexicon_search_sort": {
+      "status": "PASS",
+      "evidence": "At page 40, search audit0001 finds one record and resets to page 1; clearing then descending Word sort places audit2000 first. Selecting page 1 and directly jumping to 40 retains 50 selections, all disclosed off-page."
+    },
+    "standalone": {
+      "status": "PASS",
+      "evidence": "Self-contained export starts without external app assets; nara/night saved via protected editor and survives reload. A separate v47 namespace starts empty despite populated regular preview."
+    },
+    "seeded_replay": {
+      "status": "PASS",
+      "evidence": "Standalone generated serrom, semet, nalnu, perinmut, lurki, pekkarip twice for seed v47-migration-replay; DOM form arrays match exactly."
+    },
+    "viewport_320": {
+      "status": "PASS",
+      "evidence": "All nine navigation sections tested at iframe width 320px through visible shell navigation; document scrollWidth equals clientWidth in every case. Actual scrollbar-adjusted client widths are recorded in v47-responsive.json."
+    },
+    "viewport_375": {
+      "status": "PASS",
+      "evidence": "All nine navigation sections tested at iframe width 375px through visible shell navigation; document scrollWidth equals clientWidth in every case. Actual scrollbar-adjusted client widths are recorded in v47-responsive.json."
+    },
+    "viewport_768": {
+      "status": "PASS",
+      "evidence": "All nine navigation sections tested at iframe width 768px through visible shell navigation; document scrollWidth equals clientWidth in every case. Actual scrollbar-adjusted client widths are recorded in v47-responsive.json."
+    },
+    "viewport_1024": {
+      "status": "PASS",
+      "evidence": "All nine navigation sections tested at iframe width 1024px through visible shell navigation; document scrollWidth equals clientWidth in every case. Actual scrollbar-adjusted client widths are recorded in v47-responsive.json."
+    },
+    "viewport_1440": {
+      "status": "PASS",
+      "evidence": "All nine navigation sections tested at iframe width 1440px through visible shell navigation; document scrollWidth equals clientWidth in every case. Actual scrollbar-adjusted client widths are recorded in v47-responsive.json."
+    }
+  },
+  "limits": [
+    "First migration increment; specialist editors and protected dialogs remain retained components.",
+    "No screen-reader, physical-touch, Firefox/Safari, 200% zoom or full WCAG certification.",
+    "Manual browser evidence, not CI browser automation.",
+    "Catalog permissions unresolved."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-12",
+  "source_digest": "4d7c2069ab04e30d2feeacf4f7d0791a299c47bc233625934846f3d90f9e42ed",
+  "publication_authorized": false,
+  "environment": "Chrome cloud browser, managed local preview, isolated v46 QA storage, disposable 2000-word/2000-bank fixture",
+  "checks": {
+    "pager_contrast": {
+      "status": "PASS",
+      "evidence": "Final bundle: enabled Next computed RGB(34,45,39) on RGB(255,254,250); scoped sidebar CSS no longer bleeds into pager."
+    },
+    "assignment_discard": {
+      "status": "PASS",
+      "evidence": "Final bundle: prefix base 1 to 2; Develop produces one confirm; accepted navigation completes with no second dialog. Earlier effective-revert and return-to-saved checks passed; regression suite covers neutral defaults."
+    },
+    "bank_scale_selection": {
+      "status": "PASS",
+      "evidence": "Final bundle: disposable 2000-bank fixture renders 50 tbody rows and 712 table descendants; select-all page 1 then Last shows 50 selected off page and audit1951 on page 40."
+    },
+    "grammar_navigation_reload": {
+      "status": "PASS",
+      "evidence": "Final bundle: edit Foundations to Final bundle notes é ŋ̊.; navigate Overview then browser Back retains text and saved status; separate tab opened observed Grammar URL retains text."
+    },
+    "guarded_undo": {
+      "status": "PASS",
+      "evidence": "Final bundle: remove audit1999 through confirmation; checkpoint and Undo notice shown; Undo restores count 1999 to 2000. Earlier browser check: later Grammar save disables stale Undo. Pure regression verifies no overwrite after intervening edit."
+    },
+    "unicode_concept_picker": {
+      "status": "PASS",
+      "evidence": "Create form v46-é-ŋ̊ with IPA t͡ɕəː.ŋ̊ and custom Stative Class, concept D05-031 Night through picker. Blank picker limited to 50 of 1158. Final bundle reload shows all strings and 1 linked concept intact."
+    },
+    "routing": {
+      "status": "PASS",
+      "evidence": "Final bundle: module titles update; browser Back returns Grammar; direct observed hash URL restores language and Grammar. Standalone keeps Version 46 Preview title. Unit suite checks all validated views and excludes arbitrary text."
+    },
+    "viewport_320": {
+      "status": "PASS",
+      "evidence": "Final bundle: Overview, Phonology, Morphology, Orthography, Grammar, Lexicon, Semantics, Linguistic tools, Language settings loaded with one expected h1; document scrollWidth never exceeded clientWidth in 320px iframe. Scrollbar reduced usable width by 15px on scrolling views."
+    },
+    "viewport_375": {
+      "status": "PASS",
+      "evidence": "Final bundle: Overview, Phonology, Morphology, Orthography, Grammar, Lexicon, Semantics, Linguistic tools, Language settings loaded with one expected h1; document scrollWidth never exceeded clientWidth in 375px iframe. Scrollbar reduced usable width by 15px on scrolling views."
+    },
+    "viewport_768": {
+      "status": "PASS",
+      "evidence": "Final bundle: Overview, Phonology, Morphology, Orthography, Grammar, Lexicon, Semantics, Linguistic tools, Language settings loaded with one expected h1; document scrollWidth never exceeded clientWidth in 768px iframe. Scrollbar reduced usable width by 15px on scrolling views."
+    },
+    "viewport_1024": {
+      "status": "PASS",
+      "evidence": "Final bundle: Overview, Phonology, Morphology, Orthography, Grammar, Lexicon, Semantics, Linguistic tools, Language settings loaded with one expected h1; document scrollWidth never exceeded clientWidth in 1024px iframe. Scrollbar reduced usable width by 15px on scrolling views."
+    },
+    "viewport_1440": {
+      "status": "PASS",
+      "evidence": "Final bundle: Overview, Phonology, Morphology, Orthography, Grammar, Lexicon, Semantics, Linguistic tools, Language settings loaded with one expected h1; document scrollWidth never exceeded clientWidth in 1440px iframe. Scrollbar reduced usable width by 15px on scrolling views."
+    }
+  },
+  "additional_checks": {
+    "seeded_replay": "PASS: seed version46-final generated tumip, poparsa, losu; saved batch Verify replay reported exact replay for 3 forms engine 5.0.0.",
+    "compatible_pairing": "PASS: Random type and class preview produced Tool/root/noun and tense suffix/not-applicable combinations; forms unchanged; canceled without commit.",
+    "standalone": "PASS: self-contained HTML, separate storage namespace, startup, Undecided blank language, editor keyboard Tab to IPA; Escape closes and returns focus to Add a word.",
+    "review_queue": "PASS: needs-review filter 1052 and 50 rendered concept rows; disclosure remains open.",
+    "new_language_defaults": "PASS: blank standalone Undecided, imported fixture SOV preserved."
+  },
+  "not_tested": [
+    "screen reader",
+    "physical touch devices",
+    "Firefox",
+    "Safari",
+    "200% browser zoom",
+    "text resizing",
+    "live user workspace restore or destructive workflows",
+    "catalog redistribution permission clearance"
+  ]
+}

@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');const T=require('../dist/table-data.js');
+const rows=[{id:'a',values:['ka','10','noun']},{id:'b',values:['ku','2','verb']},{id:'c',values:['ki','0.5','noun']},{id:'d',values:['ka','10','noun']}];
+const before=JSON.stringify(rows);
+assert.deepEqual(T.arrange(rows,{sort:1}).map(x=>x.id),['c','b','a','d']);
+assert.deepEqual(T.arrange(rows,{sort:1,direction:-1}).map(x=>x.id),['a','d','b','c']);
+assert.deepEqual(T.arrange(rows,{search:'K',filters:{0:'ka',2:'NOUN'}}).map(x=>x.id),['a','d']);
+assert.equal(T.arrange(rows,{search:'[.*'}).length,0);
+assert.equal(T.compare('9.5%','10%')<0,true);
+assert.equal(T.compare('form2','form10')<0,true);
+assert.deepEqual(T.arrange([{values:['later'],sortValues:[200]},{values:['earlier'],sortValues:[100]}],{sort:0}).map(x=>x.values[0]),['earlier','later']);
+assert.equal(T.arrange([{values:['e\u0301']}],{search:'é'}).length,1);
+assert.equal(JSON.stringify(rows),before);
+assert.deepEqual(T.arrange(rows).map(x=>x.id),['a','b','c','d']);
+console.log('Table sorting, filtering, stability, typed dates and record immutability passed');

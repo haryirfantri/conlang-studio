@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A personal workbench for constructed languages in Kedimensian."><title>Conlang Studio</title><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="frequency-editor.css"><link rel="stylesheet" href="atelier.css"></head><body><a class="skip-link" href="#main">Skip to main content</a>
+<div class="layout"><aside class="studio-rail" aria-label="Workspace sidebar">
+ <div class="brand"><span class="seal" aria-hidden="true">ʃ</span><span>Conlang Studio<small>LANGUAGE ATELIER</small></span></div>
+ <div class="language-switcher"><label class="label" for="language">Active language</label><select id="language"></select><button type="button" id="newLanguage" class="ghost">＋ New language</button></div>
+ <button type="button" id="workspaceMenu" class="workspace-menu" aria-expanded="false" aria-controls="workspaceNav">Sections <span id="workspaceMenuCurrent">Overview</span></button>
+ <nav id="workspaceNav" class="hidden" aria-label="Studio sections"><button type="button" data-tab="overview" class="active" aria-current="page"><svg class="studio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Overview</span></button><div class="workspace-group" role="group" aria-labelledby="navStructure"><span class="workspace-group-label" id="navStructure">Language structure</span><button type="button" data-tab="sounds"><svg class="studio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></svg><span>Phonology</span></button><button type="button" data-tab="lab"><svg class="studio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5"/></svg><span>Morphology</span></button><button type="button" data-tab="syntax"><span>Syntax</span></button><button type="button" data-tab="orthography"><svg class="studio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M5 15 9 5l4 10M6.5 12h5m4 3 4-8m-4 0h4"/></svg><span>Orthography</span></button><button type="button" data-tab="grammar"><svg class="studio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M5 9h9m-9 5h14M5 19h9"/></svg><span>Grammar</span></button></div><div class="workspace-group" role="group" aria-labelledby="navVocabulary"><span class="workspace-group-label" id="navVocabulary">Vocabulary &amp; meaning</span><button type="button" data-tab="lexicon"><svg class="studio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5a4 4 0 0 1 4-1l5 2 5-2a4 4 0 0 1 4 1v14a4 4 0 0 0-4-1l-5 2-5-2a4 4 0 0 0-4 1V5Zm9 1v14"/></svg><span>Lexicon</span></button><button type="button" data-tab="semantics"><svg class="studio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="m10.8 7.2-4.5 8.4m6.9-8.4 4.5 8.4M7.5 18h9"/></svg><span>Semantics</span></button></div><div class="workspace-group" role="group" aria-labelledby="navWorkspace"><span class="workspace-group-label" id="navWorkspace">Workspace</span><button type="button" data-tab="tools"><svg class="studio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5m0 4v9m8-18v9m0 4v5M3 8h10m-2 8h10"/><circle cx="8" cy="10" r="2"/><circle cx="16" cy="14" r="2"/></svg><span>Linguistic tools</span></button><button type="button" data-tab="settings"><svg class="studio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.2-2 .9-2.1-1.1-2.2 2.2 1.1 2.1-.9 2L1 12v2l2.3.6.9 2-1.1 2.1 2.2 2.2 2.1-1.1 2 .9.6 2.3h4l.6-2.3 2-.9 2.1 1.1 2.2-2.2-1.1-2.1.9-2L23 14v-2l-2.3-.7-.9-2 1.1-2.1-2.2-2.2-2.1 1.1-2-.9L14 3z" transform="translate(1 0) scale(.92)"/></svg><span>Language settings</span></button></div></nav>
+ <div class="side-bottom"><div class="rail-imprint">Every word begins a world.</div><button type="button" id="exportSide"><svg class="studio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg><span>Export workspace</span></button></div>
+</aside>
+<main id="main" tabindex="-1"><header class="top">
+ <div class="crumb"><span>Studio</span><span aria-hidden="true">/</span><strong id="breadcrumb">Overview</strong></div>
+ <div class="save-context"><div class="status" id="saveStatus" role="status" aria-live="polite" aria-atomic="true">Checking local storage…</div>
+ <button type="button" class="storage-help" id="storageHelp" aria-label="About local storage" aria-expanded="false" aria-controls="storageHelpPanel">?</button>
+ <div class="storage-help-panel hidden" id="storageHelpPanel"><strong>Browser storage</strong><p>Workspace data belongs to this browser profile. Download a JSON backup to keep a separate copy.</p><button type="button" data-go="settings">Open backup settings ↗</button></div></div>
+</header><div id="storageNotice" class="diagnostic section-gap" hidden><p id="storageNoticeText"></p><button id="exportUnsaved" hidden>↓ Download unsaved changes</button> <button data-go="tools" data-tool-open="recovery">Open Backup & restore</button></div><div id="removalUndoNotice" class="undo-removal" hidden><span id="removalUndoText" role="status"></span><button type="button" id="undoRemoval">Undo removal</button><button type="button" id="dismissRemovalUndo">Dismiss</button></div><div id="view"></div><footer class="footer"><span>Conlang Studio</span><span>Language design workspace</span></footer></main></div><dialog id="wordDialog" class="lexical-dialog" aria-labelledby="wordTitle">
+<form id="wordForm">
+ <header class="lexical-header"><p class="label">Lexicon</p><h2 id="wordTitle">Add a word</h2><p id="wordLinkStatus" class="hint"></p></header>
+ <div class="lexical-body">
+  <div class="fields">
+   <div><label for="word">Written form *</label><input id="word" autofocus required maxlength="200"></div>
+   <div><label for="ipa">Pronunciation / IPA</label><input id="ipa" maxlength="200" class="phonetic"></div>
+   <div class="full" data-form-suggestions></div>
+   <div class="full"><div class="row spaced"><button type="button" id="previewWordSpelling">Preview spelling</button><button type="button" id="applyWordSpelling" hidden>Apply spelling</button></div><p id="wordSpellingStatus" class="hint" role="status"></p></div>
+   <div><div class="suggestion-label"><label for="meaning">Primary gloss / close equivalent *</label><button type="button" class="suggestion-button" data-suggest-kind="dictionary" data-suggest-field="meaning">↻ Randomize meaning</button></div><input id="meaning" required maxlength="400"></div>
+   <div><label for="pos">Word class *</label><input id="pos" value="noun"></div>
+  </div>
+  <details class="lexical-section" data-lexical-disclosure><summary>More suggestions</summary>
+   <div class="row spaced"><button type="button" data-suggest-kind="dictionary" data-suggest-field="all">↻ Randomize all</button><button type="button" data-suggest-kind="dictionary" data-suggest-field="type">↻ Randomize word class</button></div>
+   <p class="hint">Randomize all replaces the primary sense starter, word class, and notes.</p>
+  </details>
+  <p id="wordSuggestionStatus" class="hint" role="status"></p>
+  <div id="wordSenseSlot"></div><div id="wordCompositionSlot"></div>
+  <details class="lexical-section" data-lexical-disclosure id="wordNotesSection"><summary>Notes / etymology</summary><label for="wordNotes">Notes / etymology</label><textarea id="wordNotes"></textarea><button type="button" data-suggest-kind="dictionary" data-suggest-field="notes">↻ Randomize notes</button></details>
+ </div>
+ <footer class="lexical-footer"><p class="diagnostic" data-editor-error tabindex="-1" role="alert" hidden></p><div class="actions"><button type="button" id="cancelWord">Cancel</button><button class="primary" type="submit">Save word</button></div></footer>
+</form></dialog><dialog id="languageDialog" aria-labelledby="languageTitle"><form id="languageForm"><h2 id="languageTitle">Create a language</h2><label for="newName">Language name</label><input id="newName" required maxlength="100" placeholder="Give your language a name"><p class="hint">Starts with an editable sound inventory and an empty lexicon. Optional concept sets are available in Semantics.</p><div class="actions"><button type="button" id="cancelLanguage">Cancel</button><button class="primary">Create language</button></div></form></dialog><input type="file" id="importFile" accept="application/json,.json" hidden><div id="toast" aria-hidden="true" hidden></div><div id="toastStatus" class="visually-hidden" role="status" aria-atomic="true"></div><script src="linguistics-core.js"></script><script src="orthography-core.js"></script><script src="morphology.js"></script><script src="engines/phonology-1.0.0.js"></script><script src="engines/3.0.0.js"></script><script src="engines/4.0.0.js"></script><script src="engines/5.0.0.js"></script><script>const EngineRegistry={'3.0.0':ConlangEngine3,'4.0.0':ConlangEngine4,'5.0.0':ConlangEngine5};</script><script src="workspace-core.js"></script><script src="sound-system.js"></script><script src="concept-data.js"></script><script src="shared-concept-catalog.js"></script><script src="assignment-frequencies.js"></script><script src="assignment-draft.js"></script><script src="concept-suggestion-profiles.js"></script><script src="semantics.js"></script><script src="formation-profiles.js"></script><script src="generation-review.js"></script><script src="studio-core.js"></script><script src="composition.js"></script><script src="removal-core.js"></script><script src="removal-undo.js"></script><script src="bulk-actions.js"></script><script src="lexical-suggestions.js"></script><script src="suggestion-ui.js"></script><script src="morpheme-links.js"></script><script src="lexicon-transfer.js"></script><script src="addition-review.js"></script><script src="morpheme-links-ui.js"></script><script src="grammar-examples.js"></script><script src="composition-ui.js"></script><script src="workspace-backup.js"></script><script src="edit-safety.js"></script><script src="workflow-controls.js"></script><script src="entry-picker.js"></script><script src="editor-forms.js"></script><script src="syntax-core.js"></script><script src="app.js"></script><script src="grammar-autosave.js"></script><script src="lab.js"></script><script src="assignment-frequencies-ui.js"></script><script src="ipa-reference.js"></script><script src="ipa-inventory.js"></script><script src="orthography-view.js"></script><script src="sounds.js"></script><script src="studio.js"></script><script src="recovery.js"></script><script src="descendants.js"></script><script src="structured-editors.js"></script><script src="language-tools.js"></script><script src="removal-undo-ui.js"></script><script src="list-removal.js"></script><script src="lexicon-transfer-ui.js"></script><script src="semantics-ui.js"></script><script src="semantics-section.js"></script><script src="generation-review-ui.js"></script><script src="addition-review-ui.js"></script><script src="table-data.js"></script><script src="paged-table.js"></script><script src="table-pagination.js"></script><script src="lexicon-view.js"></script><script src="bank-browser.js"></script><script src="overview.js"></script><script src="atelier-controls.js"></script><script src="navigation.js"></script><script src="location-state.js"></script><script src="location-ui.js"></script><script src="table-controls.js"></script><script>initializeLocation();render();initializeWorkspaceStatus();</script><!--
+MIT License
+
+Copyright (c) 2023 Bergside Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<!--
+Copyright: Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. 
+Bitstream Vera is a trademark of Bitstream, Inc.
+DejaVu changes are in public domain.
+License: bitstream-vera
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the fonts accompanying this license ("Fonts") and associated
+documentation files (the "Font Software"), to reproduce and distribute the
+Font Software, including without limitation the rights to use, copy, merge,
+publish, distribute, and/or sell copies of the Font Software, and to permit
+persons to whom the Font Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright and trademark notices and this permission notice shall
+be included in all copies of one or more of the Font Software typefaces.
+
+The Font Software may be modified, altered, or added to, and in particular
+the designs of glyphs or characters in the Fonts may be modified and
+additional glyphs or characters may be added to the Fonts, only if the fonts
+are renamed to names not containing either the words "Bitstream" or the word
+"Vera".
+
+This License becomes null and void to the extent applicable to Fonts or Font
+Software that has been modified and is distributed under the "Bitstream
+Vera" names.
+
+The Font Software may be sold as part of a larger software package but no
+copy of one or more of the Font Software typefaces may be sold by itself.
+
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT,
+TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME
+FOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING
+ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
+THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE
+FONT SOFTWARE.
+
+Except as contained in this notice, the names of Gnome, the Gnome
+Foundation, and Bitstream Inc., shall not be used in advertising or
+otherwise to promote the sale, use or other dealings in this Font Software
+without prior written authorization from the Gnome Foundation or Bitstream
+Inc., respectively. For further information, contact: fonts at gnome dot
+org.
+
+
+-->
+</body></html>
