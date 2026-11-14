@@ -40,6 +40,7 @@ function inventoryChart(cfg){
  return `<form id="inventoryChartForm" class="card">
   <div class="card-head"><div><div class="panel-kicker">Shared sound inventory</div><h2>${inventoryRoles[role]} · ${groupName}</h2></div>
   <button type="button" data-sound-page="inventory">Advanced inventory editor <svg class="ui-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+  <button type="button" class="spaced" data-local-frequencies>Formation & frequencies for this role</button>
   <div class="row inventory-switch" role="group" aria-label="Inventory role">${Object.entries(inventoryRoles).map(([key,label])=>
    `<button type="button" class="${key===role?'primary':'ghost'}" data-inventory-code="${inventoryGroups[key][0][0]}" aria-pressed="${key===role}">${label}</button>`).join('')}</div>
   ${group.length>1?`<div class="row inventory-switch" role="group" aria-label="Inventory category">${group.map(([key,label])=>
@@ -125,7 +126,7 @@ function bindInventoryChart(){
    report();
   }
  };
- $('resetInventoryChart').onclick=()=>{drawSounds();$('resetInventoryChart').focus();};
+ $('resetInventoryChart').onclick=()=>{if(!canLeaveEditor())return;drawSounds();$('resetInventoryChart').focus();};
  $('stageInventorySound').onclick=()=>{
   try{
    const symbol=$('chartSound').value.trim(),units=LinguisticsCore.split($('chartUnits')?.value);
@@ -147,6 +148,7 @@ function bindInventoryChart(){
   saveButton.disabled=true;
   let failure;
   try{
+   requireSavedFrequencyDraft();
    const cfg=clone(sharedSoundConfig()),removed=[...existing.keys()].filter(sound=>!draft.has(sound));
    if(lang().id!==languageId)throw Error('Reopen the inventory for this language.');
    const order=[...[...existing.keys()].filter(symbol=>draft.has(symbol)),...[...draft].filter(symbol=>!existing.has(symbol))];

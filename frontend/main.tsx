@@ -194,7 +194,7 @@ function App() {
           <span>Studio</span>
           <ChevronRight />
           <span>{current.name}</span>
-          <span className="m-buildlabel">v52 · Local workspace</span>
+          <span className="m-buildlabel">Preview · distributed generation settings</span>
         </div>
         <Notices />
         {s.module === "syntax" && (

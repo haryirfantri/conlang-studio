@@ -1,8 +1,9 @@
 # Distributed generation settings — experimental revision
 
 Branch: `feature/distributed-generation-settings`.
-Base: `8612f8c`. The mockup is a proposal; branch setup does not implement the
-formation/frequency editor changes or alter workspace schemas.
+Base: `8612f8c`. The branch now implements the distributed formation/frequency
+editors described in [revision notes](DISTRIBUTED-GENERATION-SETTINGS.md), retaining
+the current workspace schema and generator behavior.
 
 ## Cloudflare built-in branch previews
 
