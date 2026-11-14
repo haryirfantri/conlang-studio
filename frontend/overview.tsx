@@ -20,6 +20,9 @@ export function Overview({
   onGo: (id: Section, view?: string) => void;
 }) {
   const recent = s.language.words.slice(-4).reverse();
+  const hasWork = s.wordCount > 0 || s.bankCount > 0 ||
+    Object.values(s.language.grammar).some(note => note.trim()) ||
+    Object.values(s.language.syntax || {}).some(value => Array.isArray(value) && value.length > 0);
   const actions = [
     {
       id: "sounds" as Section,
@@ -53,6 +56,54 @@ export function Overview({
       color: "lilac",
     },
   ];
+  const recentPanel = (
+        <section className="m-panel">
+          <div className="m-sectionheading">
+            <h2>Recently added words</h2>
+            <Button
+              className="m-textbutton"
+              onPress={() => onGo("lexicon", "entries")}
+            >
+              Open lexicon
+              <ArrowRight />
+            </Button>
+          </div>
+          {recent.length ? (
+            <div className="m-recentlist">
+              {recent.map((w) => (
+                <Button
+                  key={w.id}
+                  className="m-recent"
+                  onPress={() => bridge.editWord(w.id)}
+                >
+                  <span className="m-wordglyph" aria-hidden="true">
+                    {[...w.word][0]}
+                  </span>
+                  <span>
+                    <strong>{w.word}</strong>
+                    <small>
+                      {w.meaning}
+                      {w.ipa && " · /" + w.ipa + "/"}
+                    </small>
+                  </span>
+                  <ArrowUpRight aria-hidden="true" />
+                </Button>
+              ))}
+            </div>
+          ) : (
+            <div className="m-empty">
+              <BookOpen />
+              <h3>A place for your first word</h3>
+              <p>
+                Add a word you already know, or explore forms in Morphology.
+              </p>
+              <Button className="m-button" onPress={() => bridge.editWord()}>
+                Add a word
+              </Button>
+            </div>
+          )}
+        </section>
+  );
   return (
     <div className="m-dashboard">
       <section className="m-storagebanner" aria-label="Workspace storage">
@@ -60,21 +111,20 @@ export function Overview({
         <div>
           <strong>Saved in this browser, on this device.</strong>
           <p>
-            Your languages do not sync online. Clearing site data can remove
-            them. Keep a JSON backup for recovery or transfer.
+            {hasWork ? "No cloud sync. Keep a JSON backup before clearing site data or switching devices." : "Your languages do not sync online. Clearing site data can remove them. Keep a JSON backup for recovery or transfer."}
           </p>
         </div>
         <WorkspaceBackupButton />
       </section>
       <div className="m-dashboardmain">
-        <section className="m-welcome">
+        <section className={"m-welcome" + (hasWork ? " m-welcome-returning" : "")}>
           <span className="m-eyebrow">YOUR LANGUAGE WORKSPACE</span>
           <h1 tabIndex={-1}>
-            {s.wordCount
-              ? "A world of words, taking shape."
+            {hasWork
+              ? "Continue your language"
               : "Every language starts somewhere."}
           </h1>
-          <p>Follow an idea. Refine a sound. Give a new word its meaning.</p>
+          <p>{hasWork ? s.language.name : "Follow an idea. Refine a sound. Give a new word its meaning."}</p>
           <div className="m-actions">
             <Button className="m-button dark" onPress={() => bridge.editWord()}>
               <Plus />
@@ -92,6 +142,7 @@ export function Overview({
             ɐ
           </span>
         </section>
+        {hasWork && recentPanel}
         <section>
           <div className="m-sectionheading">
             <div>
@@ -150,52 +201,7 @@ export function Overview({
             ))}
           </div>
         </section>
-        <section className="m-panel">
-          <div className="m-sectionheading">
-            <h2>Recently added words</h2>
-            <Button
-              className="m-textbutton"
-              onPress={() => onGo("lexicon", "entries")}
-            >
-              Open lexicon
-              <ArrowRight />
-            </Button>
-          </div>
-          {recent.length ? (
-            <div className="m-recentlist">
-              {recent.map((w) => (
-                <Button
-                  key={w.id}
-                  className="m-recent"
-                  onPress={() => bridge.editWord(w.id)}
-                >
-                  <span className="m-wordglyph" aria-hidden="true">
-                    {[...w.word][0]}
-                  </span>
-                  <span>
-                    <strong>{w.word}</strong>
-                    <small>
-                      {w.meaning}
-                      {w.ipa && " · /" + w.ipa + "/"}
-                    </small>
-                  </span>
-                  <ArrowUpRight aria-hidden="true" />
-                </Button>
-              ))}
-            </div>
-          ) : (
-            <div className="m-empty">
-              <BookOpen />
-              <h3>A place for your first word</h3>
-              <p>
-                Add a word you already know, or explore forms in Morphology.
-              </p>
-              <Button className="m-button" onPress={() => bridge.editWord()}>
-                Add a word
-              </Button>
-            </div>
-          )}
-        </section>
+        {!hasWork && recentPanel}
       </div>
       <aside className="m-dashboardaside" aria-label="Language summary">
         <section className="m-profile">

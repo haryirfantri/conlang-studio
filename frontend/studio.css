@@ -35,3 +35,8 @@ body.modern-active dialog{background:white;color:var(--m-ink);border:1px solid v
 /* Collapsed destinations keep touch-sized targets without stacked text. */
 .m-nav:not(.expanded){gap:4px}
 .m-navtooltip{z-index:150;padding:8px 12px;border:1px solid #43516a;border-radius:8px;background:var(--m-navy);color:#fff;font:500 13px/1.4 var(--m-sans);box-shadow:0 4px 16px #18233a26;max-width:240px}
+
+/* Keep active work ahead of introductory and summary content. */
+.m-welcome-returning{padding:22px!important;min-height:0!important}.m-welcome-returning h1{font-size:clamp(1.5rem,1rem + 1.5vw,2rem);max-width:100%;text-wrap:balance}.m-welcome-returning .m-orbit{display:none}.m-welcome-returning p{overflow-wrap:anywhere}
+.sx-mobileviews{display:none}.sx-countsummary{border:1px solid var(--m-line);background:var(--m-surface);border-radius:12px;padding:14px 18px;margin-top:20px}.sx-countsummary>summary{cursor:pointer;min-height:44px;display:list-item;align-content:center;font-size:14px;font-weight:600}.sx-countsummary .sx-stats{margin-top:16px}
+@media(max-width:700px){.sx-mobileviews{display:grid;gap:6px;margin:0 0 18px;font-size:14px;color:var(--m-muted)}.sx-mobileviews select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--m-line);border-radius:9px;background:var(--m-surface);color:var(--m-ink);font:16px/1.5 var(--m-sans)}.sx-tabs{display:none!important}}

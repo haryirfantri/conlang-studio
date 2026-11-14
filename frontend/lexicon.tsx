@@ -393,7 +393,7 @@ export function Lexicon({
               : "0 matches"}
             {matches !== s.wordCount && ` · ${s.wordCount} total`}
           </span>
-          <div className="m-pagecontrols">
+          {(matches > 25 || pagination.pageSize !== 50) && <div className="m-pagecontrols">
             <label className="m-pagesize">
               <span>Rows</span>
               <select
@@ -411,6 +411,7 @@ export function Lexicon({
                 ))}
               </select>
             </label>
+            {pages > 1 && <>
             <Button
               className="m-iconbutton"
               aria-label="First page"
@@ -470,7 +471,8 @@ export function Lexicon({
             >
               <ChevronsRight />
             </Button>
-          </div>
+            </>}
+          </div>}
         </div>
         {matches ? (
           <div className="m-tablewrap">
