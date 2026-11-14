@@ -1,5 +1,10 @@
 # Conlang Studio development
 
+For UI/UX tasks, read `.agents/skills/ui-ux-pro-max/SKILL.md` and use its local
+search tools where helpful. Treat recommendations as guidance; preserve this
+project's storage contracts, IPA font coverage, accessibility and script order.
+Installation provenance and maintenance notes are in `docs/UI-UX-SKILL.md`.
+
 Use Node 24 and npm with the committed package-lock.json. Install with `npm ci`.
 Validate changes with `npm run typecheck`, `npm run build`, and `npm test`.
 Start the static build with `npm start`; use HOST=0.0.0.0 for forwarded cloud ports.
