@@ -1,52 +1,53 @@
 # Distributed generation settings — experimental revision
 
 Branch: `feature/distributed-generation-settings`.
-Base: `8612f8c`. The interface mockup is a proposal; this setup does not implement
-the new formation/frequency editors or change workspace schemas.
+Base: `8612f8c`. The mockup is a proposal; branch setup does not implement the
+formation/frequency editor changes or alter workspace schemas.
 
-## Deployment separation
+## Cloudflare built-in branch previews
 
-Production uses `main`, `wrangler.jsonc`, Worker `conlang-studio`, and the existing
-custom domain. The experiment uses `wrangler.preview.jsonc` and a different Worker
-name, `conlang-studio-preview`. It declares no custom-domain route or database.
+The owner confirmed the production branch is `main`. Dashboard screenshots show:
 
-Before pushing an experimental branch, check that the existing production
-Worker's Git build configuration is restricted to `main`, with non-production
-branch builds disabled. Its existing `npx wrangler deploy` command otherwise
-still targets the production configuration if it runs on another branch.
+- Production build command: `npm run build`
+- Production deploy command: `npx wrangler deploy`
+- Preview branch builds: enabled
+- Preview build command: `npm run build`
+- Preview command: `npx wrangler preview`
 
-For an independently connected preview Worker, select only this feature branch:
+Wrangler 4.162.0 CLI help confirms `preview` creates a Preview deployment of the
+current Worker and defaults the preview name to the current Git branch. The
+existing `wrangler.jsonc` remains the configuration; no separate production
+Worker, custom domain, or D1 binding is needed. Do not change the preview command
+to `wrangler deploy`, merge this branch into main, or deploy production during
+review. Preview functionality is currently marked open beta by Wrangler.
 
-- Build command: `npm run build`
-- Deploy command: `npx wrangler deploy --config wrangler.preview.jsonc`
-- Node version: `24`
+The earlier standalone-Worker preview configuration was removed before the
+branch's first push because built-in preview settings were confirmed available.
 
-Do not connect the preview Worker to the production custom domain. Cloudflare
-account access is required to create/deploy it. This file does not prove the
-dashboard has been configured, the Worker exists, or a preview is live.
+## Review procedure
 
-## Local validation and manual deployment
+1. Push the feature branch and inspect its Cloudflare preview build log.
+2. Open the preview URL returned by Cloudflare; do not assume its hostname.
+3. Keep the pull request into `main` as a draft while implementing/reviewing.
+4. Verify the production URL still serves the approved main-branch version.
+5. Merge only after approval; merging main triggers production deployment.
+
+Successful Git push is not proof of successful Cloudflare build or preview.
+Account access is required to view dashboard-only logs and settings.
+
+## Local validation
 
 ```sh
 npm run typecheck
 npm run build
 npm test
 npm run check:static
-npx wrangler deploy --config wrangler.preview.jsonc --dry-run
 ```
 
-After validation, an authorized deployment can use the same Wrangler command
-without `--dry-run`. Use the URL returned by Cloudflare rather than assuming a
-hostname is already active. A workers.dev preview is public unless access
-controls are configured separately.
+## Workspace data
 
-## Workspace data and review
-
-Each hostname has separate browser storage. Production languages do not
-automatically appear in the preview. Export a JSON backup from production and
-import a copy in the preview; keep the original backup outside Git. Experimental
-data should not be copied back into production until schema compatibility and
-restore behavior are verified.
-
-Use a draft pull request into `main` for review once branch-push safety is
-confirmed. Do not merge or deploy production until the revision is approved.
+Different hostnames have separate browser storage. Export a production JSON
+backup and import a copy into the preview for testing. Keep backups outside Git.
+Do not copy experimental data back into production before checking schema and
+restore compatibility. Treat preview URLs as shareable unless access controls
+have been separately verified.

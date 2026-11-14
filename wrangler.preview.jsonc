@@ -1,9 +1,0 @@
-{
-  "name": "conlang-studio-preview",
-  "compatibility_date": "2026-11-14",
-  "workers_dev": true,
-  "preview_urls": true,
-  "assets": {
-    "directory": "./dist"
-  }
-}
