@@ -8,16 +8,37 @@ for the Cloudflare branch preview; do not merge into `main` without approval.
 | Setting | Location |
 |---|---|
 | Syllable availability | Phonology → Syllable patterns |
-| Positional syllable frequencies | Same subsection, below availability |
-| Onset/nucleus/coda size | Phonology → Inventory charts → relevant role → Formation & frequencies |
-| Individual sounds and clusters | Same role and category; also available below Advanced inventory |
-| Tone frequencies | Phonology → Inventory charts → Tone |
+| Positional syllable frequencies | Phonology → Syllable patterns → Generation guide |
+| Onset/nucleus/coda size | Phonology → Generation guide → relevant role → Size |
+| Individual sounds and clusters | Phonology → Generation guide → relevant role and category → Sounds |
+| Tone frequencies | Phonology → Generation guide → Tone |
 | Syllables per morpheme | Morphology → Configure → Generation overview |
 | Assignment frequencies | Remain in Morphology; these classify existing forms |
 
+## Guided editor redesign
+
+Phonology separates **Inventory & availability** from **Generation guide**. The
+guide does not sit beneath the IPA chart. Pick Syllables, Onset, Nucleus, Coda
+or Tone, then an inventory category where applicable. Morphology's overview
+provides cards linking directly into these guides. On narrow screens, labeled
+area/category selectors replace the button rows, and the heading is compact.
+
+The guide shows one editing stage at a time: Context → Size → Sounds → Review.
+Tone and syllable-pattern guides omit irrelevant stages. Numeric preference
+rows replace the previous tables; their meaning remains the same 0–10 scale.
+Continue validates the current stage, Back preserves values, and Review shows
+the before/after values before an explicit save. Reset returns to saved values
+and the first stage. Changing context or area uses the existing discard guard.
+
+Guide progress is a read-only ordered list, with the current step announced
+using aria-current. Separate buttons provide Back/Continue navigation; this is
+not an ARIA tab interface. Focus and scrolling follow the active heading, and
+invalid fields return to their stage. Save completion updates the status from
+the actual save event rather than an assumed timer.
+
 Use the position selector to edit monosyllabic, initial, middle or final settings.
 Role editors also select the applicable syllable pattern. Category selection in
-the inventory determines which sound/cluster frequency table is shown. Patterns
+the guide determines which sound/cluster preferences are shown. Patterns
 that do not include a role cannot expose that role's editor.
 
 ## Behavior preserved
@@ -49,7 +70,7 @@ Phonology editor; morpheme-length diagnostics still open Morphology.
 
 ## Verification
 
-The new regression suite checks role/pattern table boundaries, configuration
+The new regression suite checks role/pattern editor boundaries, configuration
 immutability during rendering, unchanged seeded generation, targeted persistence,
 range validation and rejection of stale settings. Browser checks cover local
 onset and syllable saves, position independence, reset, canceled navigation,
@@ -58,6 +79,10 @@ All 37 regression suites, type checking, build and static-server checks passed.
 Thirty main-section landing scans at desktop/tablet/phone widths and twelve
 focused scans of the new role/pattern/overview states at desktop/phone widths
 reported no automated WCAG violations, page-wide overflow or uncaught errors.
+The guided redesign adds eight desktop/phone scans across its four steps, with
+no automated violations, overflow or uncaught errors. Its interaction checks cover
+Back/Continue, review, save/reload, reset baselines, invalid-step recovery, unsaved
+navigation guards, and the tone/pattern variants.
 These are sampled automated checks, not exhaustive accessibility certification.
 
 The preview has an explicit experimental label. Test with a copied JSON backup
