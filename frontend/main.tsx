@@ -1,3 +1,4 @@
+import { ActionButton } from "./components/action-button";
 import { WorkspaceBackupButton } from "./workspace-backup-button";
 import { sections } from "./sections";
 import { Nav } from "./navigation";
@@ -211,10 +212,10 @@ function App() {
         <ContentIsland active={!migrated} />
         <footer className="m-footer">
           <span>Design preview <span aria-hidden="true">/</span> {s.language.name}</span>
-          <Button className="m-textbutton" onPress={() => go("settings")}>
+          <ActionButton variant="quiet" onPress={() => go("settings")}>
             Workspace & backups
             <ArrowUpRight />
-          </Button>
+          </ActionButton>
         </footer>
       </main>
       <nav className="m-dock" aria-label="Quick navigation">
@@ -254,17 +255,17 @@ function App() {
           <Dialog aria-label="All workspace sections">
             <div className="m-sectionheading">
               <Heading slot="title">Your workspace</Heading>
-              <Button
-                className="m-iconbutton"
+              <ActionButton
+                variant="icon"
                 aria-label="Close navigation"
                 onPress={() => setMenuOpen(false)}
               >
                 <X />
-              </Button>
+              </ActionButton>
             </div>
             <Nav current={s.module} onGo={(id) => go(id)} expanded />
-            <Button
-              className="m-button"
+            <ActionButton
+              variant="secondary"
               onPress={() => {
                 setMenuOpen(false);
                 requestAnimationFrame(bridge.newLanguage);
@@ -272,7 +273,7 @@ function App() {
             >
               <Plus />
               New language
-            </Button>
+            </ActionButton>
           </Dialog>
         </Modal>
       </ModalOverlay>

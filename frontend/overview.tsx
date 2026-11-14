@@ -1,3 +1,4 @@
+import { ActionButton } from "./components/action-button";
 import { Button } from "react-aria-components";
 import { ArrowRight, ArrowUpRight, AudioLines, Blocks, BookOpen, Braces, FileText, HardDrive, Plus } from "lucide-react";
 import type { Snapshot, Section } from "./types";
@@ -22,7 +23,7 @@ export function Overview({ s, onGo }: { s: Snapshot; onGo: (id: Section, view?: 
           {s.language.autonym && <p className="desk-autonym">{s.language.autonym}</p>}
           <p className="desk-description">{s.language.description || s.language.culture || "A place to shape sounds, build words, and give your language its own character."}</p>
         </div>
-        <Button className="m-button" onPress={() => onGo("settings")}>Edit language <ArrowUpRight aria-hidden="true" /></Button>
+        <ActionButton variant="secondary" onPress={() => onGo("settings")}>Edit language <ArrowUpRight aria-hidden="true" /></ActionButton>
       </header>
       <section className="desk-storage" aria-label="Workspace storage">
         <HardDrive aria-hidden="true" />
@@ -51,12 +52,12 @@ export function Overview({ s, onGo }: { s: Snapshot; onGo: (id: Section, view?: 
         </section>
         <aside className="desk-margin" aria-label="Your language notebook">
           <section className="desk-recent" aria-labelledby="desk-recent-title">
-            <div className="m-sectionheading"><h2 id="desk-recent-title">Latest words</h2><Button className="m-textbutton" onPress={() => onGo("lexicon", "entries")}>View all <ArrowUpRight aria-hidden="true" /></Button></div>
+            <div className="m-sectionheading"><h2 id="desk-recent-title">Latest words</h2><ActionButton variant="quiet" onPress={() => onGo("lexicon", "entries")}>View all <ArrowUpRight aria-hidden="true" /></ActionButton></div>
             {recent.length ? <div>{recent.map(word => <Button key={word.id} className="desk-word" onPress={() => bridge.editWord(word.id)}><strong>{word.word}</strong>{word.ipa && <span className="m-ipa">/{word.ipa}/</span>}<span>{word.meaning}</span></Button>)}</div> : <div className="desk-emptywords"><span className="desk-emptymark" aria-hidden="true">a / ɑ</span><h3>Your first word belongs here.</h3><p>Start with a word you know, or find an unexpected form in Morphology.</p></div>}
-            <Button className="m-button primary" onPress={() => bridge.editWord()}><Plus aria-hidden="true" />Add a word</Button>
+            <ActionButton variant="primary" onPress={() => bridge.editWord()}><Plus aria-hidden="true" />Add a word</ActionButton>
           </section>
           {!!s.pendingMatches && <Button className="desk-reviewlink" onPress={() => onGo("lexicon", "matches")}><span><strong>{s.pendingMatches} entries to review</strong><small>Resolve suggested concept matches.</small></span><ArrowRight aria-hidden="true" /></Button>}
-          <details className="desk-startguide"><summary>Getting started</summary><ol><li>Name your language in Language settings.</li><li>Choose a few sounds, add a word, or write a grammar note.</li><li>Download a JSON backup to keep a portable copy.</li></ol><Button className="m-textbutton" onPress={() => onGo("settings")}>Language settings <ArrowUpRight aria-hidden="true" /></Button></details>
+          <details className="desk-startguide"><summary>Getting started</summary><ol><li>Name your language in Language settings.</li><li>Choose a few sounds, add a word, or write a grammar note.</li><li>Download a JSON backup to keep a portable copy.</li></ol><ActionButton variant="quiet" onPress={() => onGo("settings")}>Language settings <ArrowUpRight aria-hidden="true" /></ActionButton></details>
         </aside>
       </div>
     </div>

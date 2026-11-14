@@ -1,3 +1,4 @@
+import { ActionButton } from "./components/action-button";
 import { useState, useEffect, useMemo } from "react";
 import { Button, TextField, Input, Label } from "react-aria-components";
 import {
@@ -174,19 +175,19 @@ export function Lexicon({
         enableGlobalFilter: false,
         cell: ({ row }) => (
           <div className="m-rowactions">
-            <Button
-              className="m-textbutton"
+            <ActionButton
+              variant="quiet"
               onPress={() => bridge.editWord(row.original.id)}
             >
               Edit
-            </Button>
-            <Button
-              className="m-iconbutton"
+            </ActionButton>
+            <ActionButton
+              variant="icon"
               aria-label={"Remove " + row.original.word}
               onPress={() => bridge.remove([row.original.id])}
             >
               <X />
-            </Button>
+            </ActionButton>
           </div>
         ),
       },
@@ -256,14 +257,14 @@ export function Lexicon({
           <h1 tabIndex={-1}>Lexicon</h1>
           <p>Words, senses, and the ideas they connect.</p>
         </div>
-        <Button
+        <ActionButton
           id="modern-add-word"
-          className="m-button primary"
+          variant="primary"
           onPress={() => bridge.editWord()}
         >
           <Plus />
           Add word
-        </Button>
+        </ActionButton>
       </div>
       <div className="m-subnav" role="group" aria-label="Lexicon views">
         <Button className="active" onPress={() => {}}>
@@ -321,10 +322,10 @@ export function Lexicon({
             <SlidersHorizontal />
             Filters{(cls || link) && <span className="m-dot" />}
           </Button>
-          <Button className="m-button" onPress={bridge.exportCSV}>
+          <ActionButton variant="secondary" onPress={bridge.exportCSV}>
             <Download />
             CSV
-          </Button>
+          </ActionButton>
         </div>
         <div className="m-filters" id="modern-filters" hidden={!filtersOpen}>
           <label>
@@ -356,8 +357,8 @@ export function Lexicon({
               <option value="no">Unlinked</option>
             </select>
           </label>
-          <Button
-            className="m-textbutton"
+          <ActionButton
+            variant="quiet"
             onPress={() => {
               setClass("");
               setLink("");
@@ -365,7 +366,7 @@ export function Lexicon({
             }}
           >
             Clear filters
-          </Button>
+          </ActionButton>
         </div>
         {!!selected.length && (
           <div className="m-selectionbar" role="status">
@@ -374,15 +375,15 @@ export function Lexicon({
               {selected.length - visibleSelected} off this page
             </span>
             <div>
-              <Button className="m-textbutton" onPress={() => setSelection({})}>
+              <ActionButton variant="quiet" onPress={() => setSelection({})}>
                 Clear
-              </Button>
-              <Button
-                className="m-button danger"
+              </ActionButton>
+              <ActionButton
+                variant="danger"
                 onPress={() => bridge.remove(selected)}
               >
                 Remove selected…
-              </Button>
+              </ActionButton>
             </div>
           </div>
         )}
@@ -412,22 +413,22 @@ export function Lexicon({
               </select>
             </label>
             {pages > 1 && <>
-            <Button
-              className="m-iconbutton"
+            <ActionButton
+              variant="icon"
               aria-label="First page"
               isDisabled={!table.getCanPreviousPage()}
               onPress={() => table.setPageIndex(0)}
             >
               <ChevronsLeft />
-            </Button>
-            <Button
-              className="m-iconbutton"
+            </ActionButton>
+            <ActionButton
+              variant="icon"
               aria-label="Previous page"
               isDisabled={!table.getCanPreviousPage()}
               onPress={() => table.previousPage()}
             >
               <ChevronLeft />
-            </Button>
+            </ActionButton>
             <form
               className="m-pagejump"
               onSubmit={(e) => {
@@ -455,22 +456,22 @@ export function Lexicon({
                 Go
               </button>
             </form>
-            <Button
-              className="m-iconbutton"
+            <ActionButton
+              variant="icon"
               aria-label="Next page"
               isDisabled={!table.getCanNextPage()}
               onPress={() => table.nextPage()}
             >
               <ChevronRight />
-            </Button>
-            <Button
-              className="m-iconbutton"
+            </ActionButton>
+            <ActionButton
+              variant="icon"
               aria-label="Last page"
               isDisabled={!table.getCanNextPage()}
               onPress={() => table.setPageIndex(pages - 1)}
             >
               <ChevronsRight />
-            </Button>
+            </ActionButton>
             </>}
           </div>}
         </div>
@@ -561,8 +562,8 @@ export function Lexicon({
                 ? "Try another search or clear your filters."
                 : "Add a word manually, or explore new forms in Morphology."}
             </p>
-            <Button
-              className="m-button"
+            <ActionButton
+              variant="secondary"
               onPress={() =>
                 s.wordCount
                   ? (setQuery(""), setClass(""), setLink(""))
@@ -570,7 +571,7 @@ export function Lexicon({
               }
             >
               {s.wordCount ? "Clear search & filters" : "Add your first word"}
-            </Button>
+            </ActionButton>
           </div>
         )}
         <p className="m-tablehint">
