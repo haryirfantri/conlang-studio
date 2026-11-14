@@ -358,7 +358,6 @@ dialog::backdrop { background: #142d24a6; }
   font: italic 1.25rem/1.4 var(--serif),var(--ipa);
   overflow-wrap: anywhere;
 }
-.inventory-switch { margin: 0 0 .75rem; }
 .ipa-matrix { border: 1px solid var(--line); }
 .ipa-matrix table { min-width: 30rem; }
 .ipa-matrix th,.ipa-matrix td { padding: 6px 8px; }
@@ -381,8 +380,6 @@ button.inventory-symbol[aria-pressed="true"] {
 .inventory-choices > div { min-width: 0; max-width: 100%; padding: 4px 8px; border: 1px solid var(--line); border-radius: var(--radius); overflow-wrap: anywhere; }
 .inventory-choices .hint { display: block; margin: 2px 0; }
 .class-suggestions { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap: .65rem; margin-block: .75rem; }
-.class-suggestion { padding: 12px; }
-.class-suggestion button { margin-top: .5rem; }
 #scratchpadIpa,#chartSound,#chartUnits,#historyScratchIpa { font-family: var(--ipa); }
 #baseMappingsForm table { min-width: 27rem; }
 .spelling-result { margin-bottom: 12px; overflow-wrap: anywhere; }

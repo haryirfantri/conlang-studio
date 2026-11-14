@@ -1,3 +1,4 @@
+import { ActionButton } from "./components/action-button";
 import { useState, useEffect, useMemo } from "react";
 import {
   Button,
@@ -60,13 +61,13 @@ export function SearchDialog({
             >
               <Input placeholder="Find a tool, word, or meaning…" />
             </TextField>
-            <Button
-              className="m-iconbutton"
+            <ActionButton
+              variant="icon"
               aria-label="Close search"
               onPress={() => setOpen(false)}
             >
               <X />
-            </Button>
+            </ActionButton>
           </div>
           <div className="m-commandresults">
             <p className="m-eyebrow">Tools & sections</p>

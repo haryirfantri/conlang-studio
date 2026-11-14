@@ -30,3 +30,21 @@ and cross-language ID integrity. Keep destructive actions recoverable.
 This GitHub export is independent of Sites. No Sites deployment credentials or
 hosting project binding is included. Changing this repository must not update the
 old live site unless explicitly requested.
+
+## Brand and architecture consistency
+
+Use `docs/BRAND-SYSTEM.md` for interface decisions. New or migrated screens use
+React/TypeScript and shared controls under `frontend/components/`. Ordinary React
+actions use `ActionButton` variants; specialized navigation controls may use React
+Aria directly. Extend the shared component for a recurring need instead of adding
+another screen-specific control or UI library.
+
+Keep product colors and typography in `frontend/tokens.css`. Shared control styles
+have one owner in `frontend/studio.css`; layout-specific files must not redefine
+the brand. Preserve distinct linguistic role colors and IPA coverage.
+
+Migrate classic workflows individually, preserving their URL, draft, keyboard,
+Unicode, recovery and saved-data contracts. Remove replaced UI paths after their
+checks pass. Domain logic stays independent of rendering. StudioBridge is a
+migration adapter, not a second domain/store layer. All writes continue through
+the canonical workspace transaction API; no component owns a separate workspace.

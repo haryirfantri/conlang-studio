@@ -4,7 +4,6 @@ const ruleFields=[
  ['name','Rule name'],['target','Target phonemes'],['replacement','Replacement'],
  ['left','Left context'],['right','Right context'],['enabled','Enabled','checkbox']
 ];
-const classFields=[['name','Class name'],['members','Phoneme units']];
 const historySourceFields=[['word','Spelling'],['ipa','Phoneme units'],['meaning','Gloss']];
 const variantFields=[
  ['name','Variant name'],['text','Written form'],['phonetic','Phoneme units'],
@@ -92,7 +91,7 @@ document.addEventListener('click',e=>{
  const row=button.closest('.ordered-row'),list=editor.querySelector('.ordered-rows');
  if(button.dataset.editorAdd){
   if(list.children.length>=Number(editor.dataset.limit)){toast('This editor has reached its row limit.');return;}
-  const fields={contextBans:ruleFields.filter(([key])=>key!=='replacement'),contextChanges:ruleFields,historyRules:ruleFields,phonemeClasses:classFields,historySource:historySourceFields,allomorphRows:variantFields,paradigmRows:paradigmFields,spellingRules:spellingRuleFields}[editor.id];
+  const fields={historyRules:ruleFields,historySource:historySourceFields,allomorphRows:variantFields,paradigmRows:paradigmFields,spellingRules:spellingRuleFields}[editor.id];
   list.insertAdjacentHTML('beforeend',editorRow(fields));
   list.lastElementChild.querySelector('input')?.focus();
  }

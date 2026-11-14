@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),M=require('../dist/morphology.js'),L=require('../dist/linguistics-core.js'),Commands=require('../dist/phonology-commands.js');
+const copy=value=>JSON.parse(JSON.stringify(value));
+const language={id:'owner',lab:M.defaults({consonants:'p t',vowels:'a i',min:1,max:2,patterns:'CV CVC V'})};
+L.ensure(language.lab);language.lab.inventory.T.push({sound:'˥',text:'˥'});M.complete(language.lab);
+const before=copy(language),replay=M.generate(language.lab,{count:4,seed:'preserve-engine'});
+const frequency={kind:'frequencies',code:'1C',pattern:'MI',position:'mono',changes:[{key:'1C|MI|mono',value:'p',weight:4}]};
+const plan=Commands.prepare(language,frequency);assert.equal(plan.lab.rules['1C|MI|mono'][0].weight,4);assert.deepEqual(plan.lab.rules.MF,before.lab.rules.MF);assert.deepEqual(plan.lab.rules['1K|MI|mono'],before.lab.rules['1K|MI|mono']);assert.deepEqual(plan.lab.rules['1C|MI|iS'],before.lab.rules['1C|MI|iS']);
+for(const weight of [-1,11,1.5,NaN,'4',null])assert.throws(()=>Commands.prepare(language,{...frequency,changes:[{...frequency.changes[0],weight}]}));
+for(const key of ['MF','1K|MI|mono','1C|MI|iS','__proto__'])assert.throws(()=>Commands.prepare(language,{...frequency,changes:[{...frequency.changes[0],key}]}));
+assert.throws(()=>Commands.prepare(language,{...frequency,changes:[...frequency.changes,...frequency.changes]}),/duplicate/);
+assert.throws(()=>Commands.prepare(language,{...frequency,changes:[{key:'1C|MI|mono',value:'missing',weight:4}]}),/Unknown/);
+assert.throws(()=>Commands.prepare(language,{...frequency,position:'invalid'}));assert.throws(()=>Commands.prepare(language,{...frequency,code:'1C',pattern:'O'}));
+const patterns=Commands.prepare(language,{kind:'patterns',patterns:['O']});assert.deepEqual(patterns.lab.rules,before.lab.rules);assert.throws(()=>Commands.prepare(language,{kind:'patterns',patterns:[]}));
+assert.throws(()=>Commands.prepare({...language,lab:patterns.lab},{kind:'frequencies',code:null,pattern:'',position:'mono',changes:[{key:'SF|mono',value:'MI',weight:1}]}),/Unavailable/);
+assert.equal(Commands.prepare(language,{kind:'frequencies',code:'T',pattern:'MI',position:'mono',changes:[{key:'T|MI|mono',value:'˥',weight:3}]}).lab.rules['T|MI|mono'][0].weight,3);
+assert.deepEqual(language,before,'all preparation must be immutable');assert.deepEqual(M.generate(language.lab,{count:4,seed:'preserve-engine'}),replay,'preparation must not change seeded generation');
+console.log('PASS typed frequency context boundaries, masks, disabled rows, range/duplicate validation, immutability and seeded replay');

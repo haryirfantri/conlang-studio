@@ -5,6 +5,10 @@
 - `src/classic/*.js`: classic engines, domain modules and legacy screen renderers.
 - `src/classic/studio.css`: base classic stylesheet.
 - `frontend/overview.tsx` and `frontend/lexicon.tsx`: focused React screens.
+- `frontend/phonology/`: all Phonology editors, typed drafts and command contracts.
+- `src/classic/phonology-commands.js`: pure domain command preparation and immutable
+  legacy-configuration projection; StudioBridge delegates persistence to the
+  canonical workspace transaction API. See `docs/PHONOLOGY-MIGRATION.md`.
 - `frontend/navigation.tsx`, `search-dialog.tsx`, `sections.ts`: shared navigation
   and search. Section metadata has one owner.
 - `frontend/workspace-backup-button.tsx`: shared backup control. It delegates to
@@ -12,6 +16,8 @@
 - `frontend/main.tsx`: app shell, bridge subscription, legacy content island and
   error boundary. Syntax remains in its existing focused components.
 - `frontend/tokens.css`: shared product tokens; `frontend/studio.css`: layouts.
+- `frontend/phonology-workspace.css`: contextual sound-system editor layout;
+  `frontend/syntax.css`: bounded Syntax component styles.
 - `ui/`: HTML shell, classic bridge and atelier control source.
 - `syntax/`, `styles/`, `dist/data-format.md`: existing owned build inputs.
 

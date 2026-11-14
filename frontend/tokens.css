@@ -1,2 +1,18 @@
-/* Shared product tokens; layouts consume these semantic values. */
-:root{--m-canvas:#f6f7fb;--m-surface:#fff;--m-ink:#202b40;--m-muted:#536078;--m-line:#e3e7ef;--m-accent:#6156d9;--m-accent-hover:#5045c0;--m-soft:#f0edff;--m-navy:#19253c;--m-lime:#d7f6a9;--m-ipa:'Studio Phonetic','Charis SIL','Doulos SIL','DejaVu Sans',sans-serif;--m-sans:Inter,'Aptos','Segoe UI',system-ui,sans-serif}
+/* Notebook design system. All modern screens share these semantic tokens. */
+:root {
+  --m-canvas: #f7f6f2;
+  --m-surface: #fffefa;
+  --m-ink: #253c34;
+  --m-muted: #5e6c64;
+  --m-line: #dcded5;
+  --m-control-line: #a5aea4;
+  --m-accent: #285b48;
+  --m-accent-hover: #1d4637;
+  --m-soft: #e9eee5;
+  --m-navy: #203d32;
+  --m-lime: #e2e8d4;
+  --m-warm: #805b35;
+  --m-sans: Inter, 'Aptos', 'Segoe UI', system-ui, sans-serif;
+  --m-serif: 'Charis SIL', Georgia, 'Times New Roman', serif;
+  --m-ipa: 'Studio Phonetic', 'Charis SIL', 'Doulos SIL', 'DejaVu Sans', sans-serif;
+}
