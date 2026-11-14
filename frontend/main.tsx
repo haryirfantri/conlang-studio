@@ -1,75 +1,303 @@
-import React,{useState,useEffect,useMemo,useRef,useSyncExternalStore,Component,type ReactNode} from 'react';
-import {createRoot} from 'react-dom/client';
-import {Button,Dialog,Modal,ModalOverlay,Heading,TextField,Input,Label} from 'react-aria-components';
-import {useReactTable,getCoreRowModel,getSortedRowModel,getFilteredRowModel,getPaginationRowModel,flexRender,type ColumnDef,type SortingState,type PaginationState} from '@tanstack/react-table';
-import {AudioLines,BookOpen,Blocks,Braces,Compass,Download,FileText,Home,Languages,Menu,Plus,Search,Settings,SlidersHorizontal,Sparkles,X,ArrowUpRight,ArrowRight,ChevronLeft,ChevronRight,ChevronsLeft,ChevronsRight,PanelLeftClose,PanelLeftOpen,Check,Database,Ellipsis,type LucideIcon} from 'lucide-react';
-import type {Snapshot,Section,Word} from './types';
-import {normalize,searchableWord,pageNumber} from './lexicon-model';
-import './studio.css';
-import {SyntaxPanel} from './syntax-panel';
-const bridge=window.StudioBridge;
-const sections:{id:Section;name:string;hint:string;icon:LucideIcon;group:string}[]=[
- {id:'overview',name:'Overview',hint:'Your language at a glance',icon:Home,group:''},
- {id:'sounds',name:'Phonology',hint:'Inventory, syllables and sound rules',icon:AudioLines,group:'Language structure'},
- {id:'lab',name:'Morphology',hint:'Generate, review and build forms',icon:Blocks,group:'Language structure'},
- {id:'syntax',name:'Syntax',hint:'Patterns, predicate frames and shared example analyses',icon:Braces,group:'Language structure'},
- {id:'orthography',name:'Orthography',hint:'Writing and contextual spelling rules',icon:Languages,group:'Language structure'},
- {id:'grammar',name:'Grammar',hint:'Notes and linked example sentences',icon:FileText,group:'Language structure'},
- {id:'lexicon',name:'Lexicon',hint:'Words, senses and pronunciation',icon:BookOpen,group:'Vocabulary & meaning'},
- {id:'semantics',name:'Semantics',hint:'Concepts, coverage and compatible suggestions',icon:Compass,group:'Vocabulary & meaning'},
- {id:'tools',name:'Linguistic tools',hint:'History, paradigms and recovery',icon:SlidersHorizontal,group:'Workspace'},
- {id:'settings',name:'Language settings',hint:'Identity, imports and backups',icon:Settings,group:'Workspace'}
-];
-const useWorkspace=()=>useSyncExternalStore(bridge.subscribe,bridge.getSnapshot);
-function Nav({current,onGo,expanded=false}:{current:Section;onGo:(id:Section)=>void;expanded?:boolean}){let last='';return <nav className={'m-nav '+(expanded?'expanded':'')} aria-label="Studio sections">{sections.map(s=>{const show=s.group!==last;last=s.group;return <React.Fragment key={s.id}>{expanded&&show&&s.group&&<span className="m-navgroup">{s.group}</span>}<Button className={'m-navitem '+(current===s.id?'active':'')} aria-current={current===s.id?'page':undefined} aria-label={s.name} onPress={()=>onGo(s.id)}><s.icon aria-hidden="true"/><span>{s.name}</span></Button></React.Fragment>})}</nav>}
-function SearchDialog({open,setOpen,workspace,onGo}:{open:boolean;setOpen:(b:boolean)=>void;workspace:Snapshot;onGo:(id:Section)=>void}){
- const [query,setQuery]=useState('');useEffect(()=>{if(open)setQuery('')},[open]);
- const results=useMemo(()=>{const term=normalize(query);return {tools:sections.filter(s=>normalize(s.name+' '+s.hint).includes(term)),words:workspace.language.words.filter(w=>normalize([w.word,w.ipa,w.meaning,w.pos].join(' ')).includes(term)).slice(0,10)}},[query,workspace.language.words]);
- return <ModalOverlay className="m-overlay" isOpen={open} onOpenChange={setOpen} isDismissable><Modal className="m-command"><Dialog aria-label="Search tools and words"><div className="m-commandhead"><Search aria-hidden="true"/><TextField className="m-commandfield" value={query} onChange={setQuery} aria-label="Search tools and words" autoFocus><Input placeholder="Find a tool, word, or meaning…"/></TextField><Button className="m-iconbutton" aria-label="Close search" onPress={()=>setOpen(false)}><X/></Button></div><div className="m-commandresults"><p className="m-eyebrow">Tools & sections</p>{results.tools.map(s=><Button key={s.id} className="m-result" onPress={()=>{setOpen(false);onGo(s.id)}}><s.icon aria-hidden="true"/><span><strong>{s.name}</strong><small>{s.hint}</small></span><ArrowUpRight aria-hidden="true"/></Button>)}{!!results.words.length&&<p className="m-eyebrow">Lexicon · up to 10 matches</p>}{results.words.map(w=><Button key={w.id} className="m-result" onPress={()=>{setOpen(false);requestAnimationFrame(()=>bridge.editWord(w.id))}}><BookOpen aria-hidden="true"/><span><strong>{w.word}</strong><small>{w.meaning} {w.ipa&&'· /'+w.ipa+'/'}</small></span><ArrowUpRight aria-hidden="true"/></Button>)}{!results.tools.length&&!results.words.length&&<p className="m-empty">No matches. Try another word or section name.</p>}</div></Dialog></Modal></ModalOverlay>
+import { WorkspaceBackupButton } from "./workspace-backup-button";
+import { sections } from "./sections";
+import { Nav } from "./navigation";
+import { SearchDialog } from "./search-dialog";
+import { Overview } from "./overview";
+import { Lexicon } from "./lexicon";
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useSyncExternalStore,
+  Component,
+  type ReactNode,
+} from "react";
+import { createRoot } from "react-dom/client";
+import {
+  Button,
+  Dialog,
+  Modal,
+  ModalOverlay,
+  Heading,
+} from "react-aria-components";
+import {
+  Menu,
+  Plus,
+  Search,
+  X,
+  ChevronRight,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Check,
+  Ellipsis,
+  ArrowUpRight,
+} from "lucide-react";
+import type { Section } from "./types";
+import "./studio.css";
+import { SyntaxPanel } from "./syntax-panel";
+const bridge = window.StudioBridge;
+const useWorkspace = () =>
+  useSyncExternalStore(bridge.subscribe, bridge.getSnapshot);
+function ContentIsland({ active }: { active: boolean }) {
+  const host = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = document.getElementById("view");
+    if (node) host.current?.append(node);
+  }, []);
+  return <div className="m-island" ref={host} hidden={!active} />;
 }
-function Overview({s,onGo}:{s:Snapshot;onGo:(id:Section,view?:string)=>void}){
- const recent=s.language.words.slice(-4).reverse();
- const actions=[{id:'sounds' as Section,view:'chart',title:'Shape the sounds',text:'Choose phonemes and sound patterns.',icon:AudioLines,color:'ice'}, {id:'lab' as Section,view:'generate',title:'Explore new forms',text:'Generate roots, affixes and particles.',icon:Blocks,color:'mint'}, {id:'lexicon' as Section,view:'entries',title:'Grow your lexicon',text:'Connect words, senses and concepts.',icon:BookOpen,color:'peach'}, {id:'grammar' as Section,title:'Describe the grammar',text:'Record rules and linked examples.',icon:Braces,color:'lilac'}];
- return <div className="m-dashboard"><section className="m-storagebanner" aria-label="Workspace storage"><Database aria-hidden="true"/><div><strong>Saved in this browser, on this device.</strong><p>Your languages do not sync online. Clearing site data can remove them. Keep a JSON backup for recovery or transfer.</p></div><Button className="m-button" onPress={bridge.exportJSON}><Download aria-hidden="true"/>Download backup</Button></section><div className="m-dashboardmain"><section className="m-welcome"><span className="m-eyebrow">YOUR LANGUAGE WORKSPACE</span><h1 tabIndex={-1}>{s.wordCount?'A world of words, taking shape.':'Every language starts somewhere.'}</h1><p>Follow an idea. Refine a sound. Give a new word its meaning.</p><div className="m-actions"><Button className="m-button dark" onPress={()=>bridge.editWord()}><Plus/>Add a word</Button><Button className="m-button translucent" onPress={()=>onGo('sounds','chart')}>Explore phonology<ArrowUpRight/></Button></div><span className="m-orbit" aria-hidden="true">ɐ</span></section><section><div className="m-sectionheading"><div><h2>What would you like to create?</h2><p>Start anywhere. Your language has no required sequence.</p></div></div><details className="m-startguide"><summary>New to Conlang Studio? Try a small first project</summary><ol><li><strong>Name your language.</strong> Open Language settings to give it a name.</li><li><strong>Choose one starting point.</strong> Add a word you know, or explore Phonology to choose sounds. No particular word order or grammatical categories are required.</li><li><strong>Connect your ideas.</strong> Use Grammar for notes, Lexicon for words and meanings, and Syntax when you want structured patterns.</li><li><strong>Keep a copy.</strong> Download a workspace backup. To move to another browser or device, use Import or restore JSON in Language settings.</li></ol><div className="m-actions"><Button className="m-textbutton" onPress={()=>onGo('settings')}>Open language settings<ArrowRight aria-hidden="true"/></Button><Button className="m-textbutton" onPress={()=>onGo('grammar')}>Start with notes<ArrowRight aria-hidden="true"/></Button></div></details><div className="m-journeys">{actions.map(a=><Button key={a.id} className="m-journey" onPress={()=>onGo(a.id,a.view)}><span className={'m-tileicon '+a.color}><a.icon/></span><strong>{a.title}</strong><span>{a.text}</span><ArrowUpRight className="m-corner" aria-hidden="true"/></Button>)}</div></section><section className="m-panel"><div className="m-sectionheading"><h2>Recently added words</h2><Button className="m-textbutton" onPress={()=>onGo('lexicon','entries')}>Open lexicon<ArrowRight/></Button></div>{recent.length?<div className="m-recentlist">{recent.map(w=><Button key={w.id} className="m-recent" onPress={()=>bridge.editWord(w.id)}><span className="m-wordglyph" aria-hidden="true">{[...w.word][0]}</span><span><strong>{w.word}</strong><small>{w.meaning}{w.ipa&&' · /'+w.ipa+'/'}</small></span><ArrowUpRight aria-hidden="true"/></Button>)}</div>:<div className="m-empty"><BookOpen/><h3>A place for your first word</h3><p>Add a word you already know, or explore forms in Morphology.</p><Button className="m-button" onPress={()=>bridge.editWord()}>Add a word</Button></div>}</section></div><aside className="m-dashboardaside" aria-label="Language summary"><section className="m-profile"><span className="m-eyebrow">ACTIVE LANGUAGE</span><h2>{s.language.name}</h2>{s.language.autonym&&<p className="m-autonym">{s.language.autonym}</p>}<p>{s.language.description||s.language.culture||'A language of your own, one decision at a time.'}</p><div className="m-profiletags"><span>{s.language.order==='Undecided'||!s.language.order?'Word order undecided':s.language.order+' word order'}</span><span>{s.bankCount} morphemes</span></div><Button className="m-textbutton light" onPress={()=>onGo('settings')}>Language settings<ArrowUpRight/></Button></section><section className="m-panel"><h2>At a glance</h2>{[{label:'Lexical entries',count:s.wordCount,id:'lexicon' as Section},{label:'Inventory entries',count:s.soundCount,id:'sounds' as Section},{label:'Morphemes in bank',count:s.bankCount,id:'lab' as Section,view:'bank'},{label:'Entries to review',count:s.pendingMatches,id:'lexicon' as Section,view:'matches'}].map(x=><Button key={x.label} className="m-statrow" onPress={()=>onGo(x.id,x.view)}><span>{x.label}</span><strong>{x.count}<ArrowUpRight/></strong></Button>)}</section><section className="m-localnote"><Database aria-hidden="true"/><div><strong>Your workspace stays in this browser.</strong><p>There is no cloud sync. Download a JSON backup before clearing browser data or switching devices.</p><Button className="m-textbutton" onPress={bridge.exportJSON}>Download backup<Download/></Button></div></section></aside></div>
+function Notices() {
+  const host = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    for (const id of ["storageNotice", "removalUndoNotice"]) {
+      const node = document.getElementById(id);
+      if (node) host.current?.append(node);
+    }
+  }, []);
+  return <div className="m-notices" ref={host} />;
 }
-interface BrowserState {query:string;cls:string;link:string;sorting:SortingState;pagination:PaginationState;filtersOpen:boolean}
-const browsing=new Map<string,BrowserState>();
-function Lexicon({s,onGo}:{s:Snapshot;onGo:(id:Section,view?:string)=>void}){
- const initial=browsing.get(s.languageId)||{query:'',cls:'',link:'',sorting:[{id:'word',desc:false}],pagination:{pageIndex:0,pageSize:50},filtersOpen:false};
- const [query,setQuery]=useState(initial.query),[cls,setClass]=useState(initial.cls),[link,setLink]=useState(initial.link),[sorting,setSorting]=useState<SortingState>(initial.sorting),[pagination,setPagination]=useState<PaginationState>(initial.pagination),[filtersOpen,setFiltersOpen]=useState(initial.filtersOpen);
- const [selection,setSelection]=useState<Record<string,boolean>>(()=>Object.fromEntries(s.selectedIds.map(id=>[id,true]))),[jump,setJump]=useState(String(initial.pagination.pageIndex+1));
- const labels=useMemo(()=>new Map(s.catalog.map(c=>[c.id,c.label])),[s.catalog]);
- const data=useMemo(()=>s.language.words.filter(w=>(!cls||w.pos===cls)&&(!link||(link==='yes')===(!!w.senses?.some(x=>x.conceptId)))).map(w=>({...w,_search:searchableWord(w,labels,bridge.searchText(w))})),[s.language.words,labels,cls,link]);
- const classes=useMemo(()=>[...new Set(s.language.words.map(w=>w.pos).filter(Boolean))].sort(),[s.language.words]);
- const columns=useMemo<ColumnDef<Word>[]>(()=>[
- {id:'select',header:({table})=><label className="m-check"><input type="checkbox" aria-label="Select this page" checked={table.getIsAllPageRowsSelected()} ref={el=>{if(el)el.indeterminate=table.getIsSomePageRowsSelected()}} onChange={table.getToggleAllPageRowsSelectedHandler()}/></label>,cell:({row})=><label className="m-check"><input type="checkbox" aria-label={'Select '+row.original.word} checked={row.getIsSelected()} onChange={row.getToggleSelectedHandler()}/></label>,enableSorting:false,enableGlobalFilter:false},
- {accessorKey:'word',id:'word',header:'Word & pronunciation',cell:({row})=><div className="m-wordcell"><Button className="m-wordlink" data-modern-word={row.original.id} onPress={()=>bridge.details(row.original.id)}>{row.original.word}</Button>{row.original.ipa&&<span className="m-ipa">/{row.original.ipa}/</span>}</div>},
- {accessorKey:'meaning',header:'Meaning & concept',cell:({row})=><div className="m-meaningcell"><span>{row.original.meaning}</span>{row.original.senses?.filter(x=>x.conceptId).slice(0,2).map(x=><span className="m-concept" key={x.id}>{labels.get(x.conceptId!)||x.conceptId}</span>)}{(row.original.senses?.length||0)>1&&<small>{row.original.senses!.length} senses</small>}</div>},
- {accessorKey:'pos',header:'Word class',cell:({getValue})=><span className="m-classpill">{String(getValue()||'Unassigned')}</span>},
- {accessorKey:'ipa',header:'IPA'},
- {id:'actions',header:'Actions',enableSorting:false,enableGlobalFilter:false,cell:({row})=><div className="m-rowactions"><Button className="m-textbutton" onPress={()=>bridge.editWord(row.original.id)}>Edit</Button><Button className="m-iconbutton" aria-label={'Remove '+row.original.word} onPress={()=>bridge.remove([row.original.id])}><X/></Button></div>},
- ],[labels]);
- const table=useReactTable({data,columns,state:{globalFilter:query,sorting,pagination,rowSelection:selection,columnVisibility:{ipa:false}},onGlobalFilterChange:setQuery,onSortingChange:setSorting,onPaginationChange:setPagination,onRowSelectionChange:setSelection,getRowId:r=>r.id,enableRowSelection:true,globalFilterFn:(row,_column,value)=>String(row.original._search).includes(normalize(value)),getCoreRowModel:getCoreRowModel(),getFilteredRowModel:getFilteredRowModel(),getSortedRowModel:getSortedRowModel(),getPaginationRowModel:getPaginationRowModel(),autoResetPageIndex:false});
- const pages=Math.max(1,table.getPageCount()),matches=table.getFilteredRowModel().rows.length,page=table.getState().pagination.pageIndex+1,selected=Object.keys(selection).filter(id=>selection[id]&&s.language.words.some(w=>w.id===id)),visibleSelected=table.getRowModel().rows.filter(r=>selection[r.id]).length;
- useEffect(()=>{browsing.set(s.languageId,{query,cls,link,sorting,pagination,filtersOpen})},[s.languageId,query,cls,link,sorting,pagination,filtersOpen]);
- useEffect(()=>{if(page>pages)table.setPageIndex(pages-1);setJump(String(Math.min(page,pages)))},[page,pages]);
- const selectionSignature=selected.slice().sort().join('|');
- useEffect(()=>{bridge.setSelection(selected)},[selectionSignature]);
- const changedQuery=(v:string)=>{setQuery(v);table.setPageIndex(0)};
- return <><div className="m-pageheading"><div><span className="m-eyebrow">VOCABULARY & MEANING</span><h1 tabIndex={-1}>Lexicon</h1><p>Words, senses, and the ideas they connect.</p></div><Button id="modern-add-word" className="m-button primary" onPress={()=>bridge.editWord()}><Plus/>Add word</Button></div><div className="m-subnav" role="group" aria-label="Lexicon views"><Button className="active" onPress={()=>{}}>Entries <span>{s.wordCount}</span></Button><Button onPress={()=>onGo('lexicon','matches')}>Match review <span>{s.pendingMatches}</span></Button></div><section className="m-panel m-lexiconpanel" aria-label="Lexicon browser"><div className="m-listtoolbar"><TextField className="m-searchfield" value={query} onChange={changedQuery}><Label className="m-sr">Search lexicon</Label><Search aria-hidden="true"/><Input placeholder="Search words, IPA, meanings, concepts…" type="search"/></TextField><label className="m-listsort">Sort<select aria-label="Sort entries" value={`${sorting[0]?.id||'word'}:${sorting[0]?.desc?'desc':'asc'}`} onChange={e=>{const [id,direction]=e.target.value.split(':');setSorting([{id,desc:direction==='desc'}]);table.setPageIndex(0)}}>{[['word','Word'],['ipa','IPA'],['meaning','Meaning'],['pos','Word class']].flatMap(([id,label])=>['asc','desc'].map(direction=><option key={id+direction} value={`${id}:${direction}`}>{label} · {direction==='asc'?'A–Z':'Z–A'}</option>))}</select></label><Button className={'m-button '+(filtersOpen?'soft':'')} aria-expanded={filtersOpen} aria-controls="modern-filters" onPress={()=>setFiltersOpen(!filtersOpen)}><SlidersHorizontal/>Filters{(cls||link)&&<span className="m-dot"/>}</Button><Button className="m-button" onPress={bridge.exportCSV}><Download/>CSV</Button></div><div className="m-filters" id="modern-filters" hidden={!filtersOpen}><label>Word class<select value={cls} onChange={e=>{setClass(e.target.value);table.setPageIndex(0)}}><option value="">All classes</option>{classes.map(c=><option key={c}>{c}</option>)}</select></label><label>Concept links<select value={link} onChange={e=>{setLink(e.target.value);table.setPageIndex(0)}}><option value="">Any concept link</option><option value="yes">Linked</option><option value="no">Unlinked</option></select></label><Button className="m-textbutton" onPress={()=>{setClass('');setLink('');changedQuery('')}}>Clear filters</Button></div>
- {!!selected.length&&<div className="m-selectionbar" role="status"><span><strong>{selected.length} selected</strong> · {selected.length-visibleSelected} off this page</span><div><Button className="m-textbutton" onPress={()=>setSelection({})}>Clear</Button><Button className="m-button danger" onPress={()=>bridge.remove(selected)}>Remove selected…</Button></div></div>}
- <div className="m-pagination"><span role="status" aria-live="polite">{matches?`${(page-1)*pagination.pageSize+1}–${Math.min(page*pagination.pageSize,matches)} of ${matches}`:'0 matches'}{matches!==s.wordCount&&` · ${s.wordCount} total`}</span><div className="m-pagecontrols"><label className="m-pagesize"><span>Rows</span><select aria-label="Rows per page" value={pagination.pageSize} onChange={e=>{table.setPagination({pageIndex:0,pageSize:Number(e.target.value)})}}>{[25,50,100].map(n=><option key={n}>{n}</option>)}</select></label><Button className="m-iconbutton" aria-label="First page" isDisabled={!table.getCanPreviousPage()} onPress={()=>table.setPageIndex(0)}><ChevronsLeft/></Button><Button className="m-iconbutton" aria-label="Previous page" isDisabled={!table.getCanPreviousPage()} onPress={()=>table.previousPage()}><ChevronLeft/></Button><form className="m-pagejump" onSubmit={e=>{e.preventDefault();table.setPageIndex(pageNumber(Number(jump),pages)-1)}}><label>Page<input aria-label="Go to page" type="number" min="1" max={pages} step="1" value={jump} onChange={e=>setJump(e.target.value)} onBlur={()=>{table.setPageIndex(pageNumber(Number(jump),pages)-1)}}/></label><span>of {pages}</span><button className="m-go" type="submit">Go</button></form><Button className="m-iconbutton" aria-label="Next page" isDisabled={!table.getCanNextPage()} onPress={()=>table.nextPage()}><ChevronRight/></Button><Button className="m-iconbutton" aria-label="Last page" isDisabled={!table.getCanNextPage()} onPress={()=>table.setPageIndex(pages-1)}><ChevronsRight/></Button></div></div>
- {matches?<div className="m-tablewrap"><table className="m-table" aria-label="Lexicon entries" data-table-controls="manual" data-pagination="owned" role="table"><thead role="rowgroup">{table.getHeaderGroups().map(g=><tr key={g.id} role="row">{g.headers.map(h=><th key={h.id} scope="col" role="columnheader" aria-sort={h.column.getCanSort()?(h.column.getIsSorted()==='asc'?'ascending':h.column.getIsSorted()==='desc'?'descending':'none'):undefined}>{h.column.getCanSort()?<Button className="m-sort" onPress={()=>h.column.toggleSorting()}>{flexRender(h.column.columnDef.header,h.getContext())}<span aria-hidden="true">{h.column.getIsSorted()==='desc'?'↓':h.column.getIsSorted()==='asc'?'↑':'↕'}</span></Button>:flexRender(h.column.columnDef.header,h.getContext())}</th>)}</tr>)}</thead><tbody role="rowgroup">{table.getRowModel().rows.map(row=><tr role="row" key={row.id} data-selected={row.getIsSelected()}>{row.getVisibleCells().map(cell=><td role="cell" key={cell.id} data-column={cell.column.id}>{flexRender(cell.column.columnDef.cell,cell.getContext())}</td>)}</tr>)}</tbody></table></div>:<div className="m-empty"><BookOpen/><h2>{s.wordCount?'No matching entries':'Your lexicon starts here'}</h2><p>{s.wordCount?'Try another search or clear your filters.':'Add a word manually, or explore new forms in Morphology.'}</p><Button className="m-button" onPress={()=>s.wordCount?(setQuery(''),setClass(''),setLink('')):bridge.editWord()}>{s.wordCount?'Clear search & filters':'Add your first word'}</Button></div>}
- <p className="m-tablehint">Select this page keeps selections on other pages. CSV exports the complete lexicon.</p></section></>
+function App() {
+  const s = useWorkspace();
+  const [expanded, setExpanded] = useState(false),
+    [searchOpen, setSearchOpen] = useState(false),
+    [menuOpen, setMenuOpen] = useState(false);
+  const main = useRef<HTMLElement>(null),
+    previous = useRef(s.module + ":" + s.view + ":" + s.languageId);
+  const migrated =
+    s.module === "overview" ||
+    s.module === "syntax" ||
+    (s.module === "lexicon" && s.view === "entries");
+  const go = async (id: Section, view?: string) => {
+    if (await bridge.navigate(id, view)) {
+      setMenuOpen(false);
+    }
+  };
+  useEffect(() => {
+    const key = s.module + ":" + s.view + ":" + s.languageId;
+    if (previous.current !== key) {
+      previous.current = key;
+      requestAnimationFrame(() => {
+        main.current
+          ?.querySelector<HTMLElement>("h1")
+          ?.focus({ preventScroll: true });
+      });
+    }
+  }, [s.module, s.view, s.languageId]);
+  useEffect(() => {
+    const shortcut = (e: KeyboardEvent) => {
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        e.key.toLowerCase() === "k" &&
+        !document.querySelector("dialog[open]")
+      ) {
+        e.preventDefault();
+        setSearchOpen((v) => !v);
+      }
+    };
+    document.addEventListener("keydown", shortcut);
+    return () => document.removeEventListener("keydown", shortcut);
+  }, []);
+  const current = sections.find((x) => x.id === s.module)!;
+  return (
+    <div className={"m-app " + (expanded ? "rail-expanded" : "")}>
+      <a href="#main" className="m-skip">
+        Skip to main content
+      </a>
+      <header className="m-appbar">
+        <Button
+          className="m-iconbutton m-mobilemenu"
+          aria-label="Open navigation"
+          onPress={() => setMenuOpen(true)}
+        >
+          <Menu />
+        </Button>
+        <div className="m-brand">
+          <span className="m-seal" aria-hidden="true">
+            ʃ
+          </span>
+          <span>
+            Conlang Studio<small>LANGUAGE ATELIER</small>
+          </span>
+        </div>
+        <label className="m-language">
+          <span className="m-projectmark" aria-hidden="true">
+            ✳
+          </span>
+          <span>
+            <small>LANGUAGE</small>
+            <select
+              aria-label="Active language"
+              value={s.languageId}
+              onChange={(e) => bridge.selectLanguage(e.target.value)}
+            >
+              {s.languages.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {l.name}
+                  {l.autonym ? " · " + l.autonym : ""}
+                </option>
+              ))}
+            </select>
+          </span>
+        </label>
+        <Button
+          className="m-appsearch"
+          onPress={() => setSearchOpen(true)}
+          aria-label="Search tools and words"
+        >
+          <span>
+            <Search />
+            <span>Find tools and words…</span>
+          </span>
+          <kbd>Ctrl / ⌘ K</kbd>
+        </Button>
+        <div className="m-headeractions">
+          <span
+            className={"m-savestate " + (s.warning ? "warning" : "")}
+            role="status"
+            aria-live="polite"
+          >
+            {!s.warning && <Check aria-hidden="true" />}
+            {s.status}
+          </span>
+          <Button
+            className="m-button primary m-quickadd"
+            onPress={() => bridge.editWord()}
+            aria-label="Add a word"
+          >
+            <Plus />
+            <span>New word</span>
+          </Button>
+          <WorkspaceBackupButton
+            className="m-iconbutton m-export"
+            label="Download workspace backup"
+            iconOnly
+          />
+        </div>
+      </header>
+      <aside className="m-rail" aria-label="Workspace navigation">
+        <Button
+          className="m-railresize"
+          aria-label={expanded ? "Collapse navigation" : "Expand navigation"}
+          onPress={() => setExpanded(!expanded)}
+        >
+          {expanded ? <PanelLeftClose /> : <PanelLeftOpen />}
+          {expanded && <span>Collapse navigation</span>}
+        </Button>
+        <Nav current={s.module} onGo={(id) => go(id)} expanded={expanded} />
+        <Button className="m-newlanguage" onPress={bridge.newLanguage}>
+          <Plus />
+          {expanded ? "New language" : "New"}
+        </Button>
+      </aside>
+      <main className="m-main" id="main" ref={main} tabIndex={-1}>
+        <div className="m-breadcrumb">
+          <span>Studio</span>
+          <ChevronRight />
+          <span>{current.name}</span>
+          <span className="m-buildlabel">v52 · Local workspace</span>
+        </div>
+        <Notices />
+        {s.module === "syntax" && (
+          <SyntaxPanel key={s.languageId} s={s} onGo={go} />
+        )}{" "}
+        {s.module === "overview" && <Overview s={s} onGo={go} />}{" "}
+        {s.module === "lexicon" && s.view === "entries" && (
+          <Lexicon key={s.languageId} s={s} onGo={go} />
+        )}
+        <ContentIsland active={!migrated} />
+        <footer className="m-footer">
+          <span>Conlang Studio · Your language, your decisions.</span>
+          <Button className="m-textbutton" onPress={() => go("settings")}>
+            Workspace & backups
+            <ArrowUpRight />
+          </Button>
+        </footer>
+      </main>
+      <nav className="m-dock" aria-label="Quick navigation">
+        {sections
+          .filter((x) =>
+            ["overview", "sounds", "lab", "lexicon"].includes(x.id),
+          )
+          .map((x) => (
+            <Button
+              key={x.id}
+              aria-current={s.module === x.id ? "page" : undefined}
+              className={s.module === x.id ? "active" : ""}
+              onPress={() => go(x.id)}
+            >
+              <x.icon />
+              <span>{x.name}</span>
+            </Button>
+          ))}
+        <Button onPress={() => setMenuOpen(true)}>
+          <Ellipsis />
+          <span>All tools</span>
+        </Button>
+      </nav>
+      <SearchDialog
+        open={searchOpen}
+        setOpen={setSearchOpen}
+        workspace={s}
+        onGo={go}
+      />
+      <ModalOverlay
+        className="m-overlay m-navigationoverlay"
+        isOpen={menuOpen}
+        onOpenChange={setMenuOpen}
+        isDismissable
+      >
+        <Modal className="m-navigationmodal">
+          <Dialog aria-label="All workspace sections">
+            <div className="m-sectionheading">
+              <Heading slot="title">Your workspace</Heading>
+              <Button
+                className="m-iconbutton"
+                aria-label="Close navigation"
+                onPress={() => setMenuOpen(false)}
+              >
+                <X />
+              </Button>
+            </div>
+            <Nav current={s.module} onGo={(id) => go(id)} expanded />
+            <Button
+              className="m-button"
+              onPress={() => {
+                setMenuOpen(false);
+                requestAnimationFrame(bridge.newLanguage);
+              }}
+            >
+              <Plus />
+              New language
+            </Button>
+          </Dialog>
+        </Modal>
+      </ModalOverlay>
+    </div>
+  );
 }
-function ContentIsland({active}:{active:boolean}){const host=useRef<HTMLDivElement>(null);useEffect(()=>{const node=document.getElementById('view');if(node)host.current?.append(node)},[]);return <div className="m-island" ref={host} hidden={!active}/>}
-function Notices(){const host=useRef<HTMLDivElement>(null);useEffect(()=>{for(const id of ['storageNotice','removalUndoNotice']){const node=document.getElementById(id);if(node)host.current?.append(node)}},[]);return <div className="m-notices" ref={host}/>}
-function App(){const s=useWorkspace();const [expanded,setExpanded]=useState(false),[searchOpen,setSearchOpen]=useState(false),[menuOpen,setMenuOpen]=useState(false);const main=useRef<HTMLElement>(null),previous=useRef(s.module+':'+s.view+':'+s.languageId);const migrated=s.module==='overview'||s.module==='syntax'||s.module==='lexicon'&&s.view==='entries';
- const go=async(id:Section,view?:string)=>{if(await bridge.navigate(id,view)){setMenuOpen(false)}};
- useEffect(()=>{const key=s.module+':'+s.view+':'+s.languageId;if(previous.current!==key){previous.current=key;requestAnimationFrame(()=>{main.current?.querySelector<HTMLElement>('h1')?.focus({preventScroll:true})})}},[s.module,s.view,s.languageId]);
- useEffect(()=>{const shortcut=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!document.querySelector('dialog[open]')){e.preventDefault();setSearchOpen(v=>!v)}};document.addEventListener('keydown',shortcut);return()=>document.removeEventListener('keydown',shortcut)},[]);
- const current=sections.find(x=>x.id===s.module)!;
- return <div className={'m-app '+(expanded?'rail-expanded':'')}><a href="#main" className="m-skip">Skip to main content</a><header className="m-appbar"><Button className="m-iconbutton m-mobilemenu" aria-label="Open navigation" onPress={()=>setMenuOpen(true)}><Menu/></Button><div className="m-brand"><span className="m-seal" aria-hidden="true">ʃ</span><span>Conlang Studio<small>LANGUAGE ATELIER</small></span></div><label className="m-language"><span className="m-projectmark" aria-hidden="true">✳</span><span><small>LANGUAGE</small><select aria-label="Active language" value={s.languageId} onChange={e=>bridge.selectLanguage(e.target.value)}>{s.languages.map(l=><option key={l.id} value={l.id}>{l.name}{l.autonym?' · '+l.autonym:''}</option>)}</select></span></label><Button className="m-appsearch" onPress={()=>setSearchOpen(true)} aria-label="Search tools and words"><span><Search/><span>Find tools and words…</span></span><kbd>Ctrl / ⌘ K</kbd></Button><div className="m-headeractions"><span className={'m-savestate '+(s.warning?'warning':'')} role="status" aria-live="polite">{!s.warning&&<Check aria-hidden="true"/>}{s.status}</span><Button className="m-button primary m-quickadd" onPress={()=>bridge.editWord()} aria-label="Add a word"><Plus/><span>New word</span></Button><Button className="m-iconbutton m-export" aria-label="Download workspace backup" onPress={bridge.exportJSON}><Download/></Button></div></header><aside className="m-rail" aria-label="Workspace navigation"><Button className="m-railresize" aria-label={expanded?'Collapse navigation':'Expand navigation'} onPress={()=>setExpanded(!expanded)}>{expanded?<PanelLeftClose/>:<PanelLeftOpen/>}{expanded&&<span>Collapse navigation</span>}</Button><Nav current={s.module} onGo={id=>go(id)} expanded={expanded}/><Button className="m-newlanguage" onPress={bridge.newLanguage}><Plus/>{expanded?'New language':'New'}</Button></aside><main className="m-main" id="main" ref={main} tabIndex={-1}><div className="m-breadcrumb"><span>Studio</span><ChevronRight/><span>{current.name}</span><span className="m-buildlabel">v52 · Local workspace</span></div><Notices/>{s.module==='syntax'&&<SyntaxPanel key={s.languageId} s={s} onGo={go}/>} {s.module==='overview'&&<Overview s={s} onGo={go}/>} {s.module==='lexicon'&&s.view==='entries'&&<Lexicon key={s.languageId} s={s} onGo={go}/>}<ContentIsland active={!migrated}/><footer className="m-footer"><span>Conlang Studio · Your language, your decisions.</span><Button className="m-textbutton" onPress={()=>go('settings')}>Workspace & backups<ArrowUpRight/></Button></footer></main><nav className="m-dock" aria-label="Quick navigation">{sections.filter(x=>['overview','sounds','lab','lexicon'].includes(x.id)).map(x=><Button key={x.id} aria-current={s.module===x.id?'page':undefined} className={s.module===x.id?'active':''} onPress={()=>go(x.id)}><x.icon/><span>{x.name}</span></Button>)}<Button onPress={()=>setMenuOpen(true)}><Ellipsis/><span>All tools</span></Button></nav><SearchDialog open={searchOpen} setOpen={setSearchOpen} workspace={s} onGo={go}/><ModalOverlay className="m-overlay m-navigationoverlay" isOpen={menuOpen} onOpenChange={setMenuOpen} isDismissable><Modal className="m-navigationmodal"><Dialog aria-label="All workspace sections"><div className="m-sectionheading"><Heading slot="title">Your workspace</Heading><Button className="m-iconbutton" aria-label="Close navigation" onPress={()=>setMenuOpen(false)}><X/></Button></div><Nav current={s.module} onGo={id=>go(id)} expanded/><Button className="m-button" onPress={()=>{setMenuOpen(false);requestAnimationFrame(bridge.newLanguage)}}><Plus/>New language</Button></Dialog></Modal></ModalOverlay></div>
+class Boundary extends Component<{ children: ReactNode }, { error: boolean }> {
+  state = { error: false };
+  static getDerivedStateFromError() {
+    return { error: true };
+  }
+  render() {
+    if (this.state.error)
+      return (
+        <div className="m-fatal">
+          <h1>The new interface could not start.</h1>
+          <p>
+            Your workspace has not been reset. You can reload or open the
+            retained interface.
+          </p>
+          <a href="?legacy=1">Open retained interface</a>
+        </div>
+      );
+    return this.props.children;
+  }
 }
-class Boundary extends Component<{children:ReactNode},{error:boolean}>{state={error:false};static getDerivedStateFromError(){return{error:true}}render(){if(this.state.error)return <div className="m-fatal"><h1>The new interface could not start.</h1><p>Your workspace has not been reset. You can reload or open the retained interface.</p><a href="?legacy=1">Open retained interface</a></div>;return this.props.children}}
-if(bridge)createRoot(document.getElementById('studio-root')!).render(<Boundary><App/></Boundary>);
+if (bridge)
+  createRoot(document.getElementById("studio-root")!).render(
+    <Boundary>
+      <App />
+    </Boundary>,
+  );

@@ -1,0 +1,60 @@
+{
+  "recordedAt": "2026-11-14T08:08:36.031Z",
+  "node": "v24.22.1",
+  "synthetic": true,
+  "samples": 7,
+  "notes": "CPU timings are machine-specific; storage quota and real UI latency require browser measurement.",
+  "results": [
+    {
+      "words": 1000,
+      "jsonBytes": 233833,
+      "utf16Bytes": 465666,
+      "packAndSerialize": {
+        "medianMs": 4.18,
+        "maxMs": 6.92
+      },
+      "parseAndVerify": {
+        "medianMs": 3.85,
+        "maxMs": 4.59
+      },
+      "searchIndex": {
+        "medianMs": 1,
+        "maxMs": 1.56
+      }
+    },
+    {
+      "words": 10000,
+      "jsonBytes": 2366833,
+      "utf16Bytes": 4713666,
+      "packAndSerialize": {
+        "medianMs": 37.38,
+        "maxMs": 132.1
+      },
+      "parseAndVerify": {
+        "medianMs": 39.11,
+        "maxMs": 113.15
+      },
+      "searchIndex": {
+        "medianMs": 6.6,
+        "maxMs": 7.35
+      }
+    },
+    {
+      "words": 50000,
+      "jsonBytes": 11966833,
+      "utf16Bytes": 23833666,
+      "packAndSerialize": {
+        "medianMs": 194.2,
+        "maxMs": 458.31
+      },
+      "parseAndVerify": {
+        "medianMs": 191.51,
+        "maxMs": 217.16
+      },
+      "searchIndex": {
+        "medianMs": 38.94,
+        "maxMs": 50.01
+      }
+    }
+  ]
+}

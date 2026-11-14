@@ -90,7 +90,8 @@ repository or the Codex filesystem.
 | `ui/legacy-bridge.js` | Single bridge to the existing application state and transactions |
 | `ui/atelier-controls.js` | Source for the compiled interaction helper |
 | `syntax/` | Syntax V1 schema, validation, checks, feature lookup and test harness |
-| `dist/*.js` | **Many are editable source modules**, plus generated `application.js` and helper bundles |
+| `src/classic/` | Editable classic JavaScript and base stylesheet; copied to dist during builds |
+| `dist/*.js` | Generated distribution mirrors and bundles; edit src/classic or the owning build input |
 | `dist/engines/` | Frozen historical generation engines required for exact replay |
 | `dist/fonts/` | Phonetic font and its license |
 | `styles/` | Tailwind CSS input files |
@@ -101,11 +102,12 @@ repository or the Codex filesystem.
 | `scripts/` | Build, static server, export and evidence-gate utilities |
 | `docs/` and `qa/` | Historical engineering notes and synthetic QA evidence |
 
-**Do not delete or gitignore the whole `dist/` directory.** This inherited layout
-keeps most classic application source there. The build regenerates selected
-bundles/styles and `dist/modern`, not the whole directory. UI shell changes belong
-in `ui/shell.html`; classic module changes belong in the corresponding unbundled
-`dist/*.js` file. The script order is meaningful.
+**Do not delete or gitignore the whole `dist/` directory.** It retains frozen engines,
+fonts, notices and generated distribution files. Edit classic modules in
+`src/classic/`; `npm run build:classic` refreshes their distribution mirrors.
+The full build regenerates bundles/styles and `dist/modern`. UI shell changes
+belong in `ui/shell.html`. The script order is meaningful. See
+[architecture](docs/ARCHITECTURE.md) and [benchmark results](docs/PERFORMANCE.md).
 
 The export preserves the published app bytes. Some UI badges and historical
 notes still say “preview” or “unpublished”; these are inherited source text, not

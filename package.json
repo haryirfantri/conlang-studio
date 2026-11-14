@@ -10,14 +10,17 @@
     "build:docs": "node scripts/sync-docs.mjs",
     "check:release": "node scripts/check-release-evidence.mjs",
     "build:app": "node scripts/bundle-application.mjs",
-    "build:legacy": "npm run build:docs && npm run build:frequency-css && npm run build:atelier-css && npm run build:atelier-js && npm run build:syntax && npm run build:app",
+    "build:legacy": "npm run build:classic && npm run build:docs && npm run build:frequency-css && npm run build:atelier-css && npm run build:atelier-js && npm run build:syntax && npm run build:app",
     "typecheck": "tsc --noEmit",
     "build:syntax": "esbuild syntax/core.cjs --bundle --format=iife --global-name=SyntaxCore --target=es2022 --minify --outfile=dist/syntax-core.js",
     "check:syntax-release": "node scripts/check-syntax-release-evidence.mjs",
     "start": "node --env-file-if-exists=.env scripts/serve.mjs",
     "preview": "npm run start",
     "dev": "npm run build && npm run start",
-    "check:static": "node scripts/smoke-static.mjs"
+    "check:static": "node scripts/smoke-static.mjs",
+    "build:classic": "node scripts/prepare-classic.mjs",
+    "pretest": "npm run build:classic",
+    "benchmark": "node scripts/benchmark-workspace.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",

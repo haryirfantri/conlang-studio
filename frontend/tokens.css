@@ -1,0 +1,2 @@
+/* Shared product tokens; layouts consume these semantic values. */
+:root{--m-canvas:#f6f7fb;--m-surface:#fff;--m-ink:#202b40;--m-muted:#536078;--m-line:#e3e7ef;--m-accent:#6156d9;--m-accent-hover:#5045c0;--m-soft:#f0edff;--m-navy:#19253c;--m-lime:#d7f6a9;--m-ipa:'Studio Phonetic','Charis SIL','Doulos SIL','DejaVu Sans',sans-serif;--m-sans:Inter,'Aptos','Segoe UI',system-ui,sans-serif}

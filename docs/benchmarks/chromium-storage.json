@@ -1,0 +1,55 @@
+{
+  "browser": "156.0.8078.79",
+  "synthetic": true,
+  "notes": "Fresh Chromium context; uses real WorkspaceCore.write/load including recovery snapshot. Timings include synchronous serialization and integrity checks. Not a guarantee for other browsers.",
+  "results": [
+    {
+      "words": 1000,
+      "samplesCompleted": 5,
+      "writeMs": [
+        18.699999999720603,
+        26,
+        18,
+        11.199999999720603,
+        6.899999999906868
+      ],
+      "readMs": [
+        13.399999999906868,
+        11.900000000372529,
+        5.800000000279397,
+        7.400000000372529,
+        6.7999999998137355
+      ],
+      "error": null
+    },
+    {
+      "words": 10000,
+      "samplesCompleted": 5,
+      "writeMs": [
+        224.29999999981374,
+        303.60000000009313,
+        80.20000000018626,
+        54.10000000009313,
+        41.299999999813735
+      ],
+      "readMs": [
+        91.79999999981374,
+        51.89999999990687,
+        64.60000000009313,
+        52,
+        62.60000000009313
+      ],
+      "error": null
+    },
+    {
+      "words": 50000,
+      "samplesCompleted": 0,
+      "writeMs": [],
+      "readMs": [],
+      "error": {
+        "name": "QuotaExceededError",
+        "message": "Failed to execute 'setItem' on 'Storage': Setting the value of 'disposable-storage-benchmark' exceeded the quota."
+      }
+    }
+  ]
+}
