@@ -161,7 +161,7 @@ function bindView(){if($('addWord'))$('addWord').onclick=()=>openWord();bindLexi
  }catch(error){toast(error.message);}
 };}
 
-function editorHasUnsavedChanges(){if(typeof assignmentWeightsDirty==='function'&&assignmentWeightsDirty())return true;
+function editorHasUnsavedChanges(){if(tab==='sounds'&&document.querySelector('[data-react-phonology]'))return false;if(typeof assignmentWeightsDirty==='function'&&assignmentWeightsDirty())return true;
  const fields=document.querySelectorAll('#sharedInventoryText,#sharedPatternsForm input[type=checkbox],#weightsForm [data-weight],#constraintForm textarea,#unitsForm textarea,#settingsForm input,#settingsForm textarea,#settingsForm select,#baseMappingsForm [data-spelling-index]');
  const fieldChanged=[...fields].some(input=>input.type==='checkbox'?input.checked!==input.defaultChecked:input.tagName==='SELECT'
   ?[...input.options].some(option=>option.selected!==option.defaultSelected)

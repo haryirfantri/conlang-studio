@@ -40,8 +40,9 @@ must stay consistent throughout a workflow.
 1. Shared controls and explicit conventions: introduced in this revision. Existing
    React action buttons now consume one variant API; this does not replace every
    classic or specialist control.
-2. Migrate Phonology into focused React/TypeScript components using typed domain
-   commands and the existing persistence boundary. Preserve all editor safeguards.
+2. Phonology now uses focused React/TypeScript components, typed domain commands
+   and the existing persistence boundary. See `PHONOLOGY-MIGRATION.md` for its
+   safeguards and verification.
 3. Migrate the remaining workflows individually. Retire their replaced renderers
    and styles after equivalent behavior has been verified.
 4. Remove obsolete bridge hooks and styling dependencies when no callers remain.

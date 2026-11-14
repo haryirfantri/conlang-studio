@@ -1,0 +1,74 @@
+// Disposable browser regression. See docs/PHONOLOGY-MIGRATION.md for the runner.
+import {createRequire} from 'node:module';
+import assert from 'node:assert/strict';
+const require=createRequire(import.meta.url),{chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
+const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage(),errors=[];
+page.on('pageerror',error=>errors.push(error.message));
+const button=name=>page.getByRole('button',{name,exact:true});
+const saved=()=>page.evaluate(()=>window.StudioBridge.getSnapshot().language);
+const saveSettled=async()=>{await page.waitForFunction(()=>![...document.querySelectorAll('[role="status"]')].some(node=>node.textContent==='Saving…'));};
+try{
+ await page.goto(process.env.BASE_URL||'http://127.0.0.1:4173');
+ await page.locator('.m-rail').getByRole('button',{name:'Phonology',exact:true}).click();
+ await page.locator('[data-react-phonology]').waitFor();assert.equal(await page.locator('#view').textContent(),'','classic renderer stays empty');
+ await button('Phoneme units & classes').click();
+ const units=page.locator('#unitSymbols');
+ const originalSymbols=await units.inputValue();
+ await page.getByText('Suggested sound classes',{exact:true}).click();await button('Stage Nasals').click();await button('Add class').click();
+ await page.getByRole('textbox',{name:'Class name · 2',exact:true}).fill('Clicks');
+ await page.getByRole('textbox',{name:'Phoneme units · class 2',exact:true}).fill('ǀ');
+ await units.fill(originalSymbols+' ǀ');await button('Save phonemes & classes').click();
+ await page.waitForFunction(()=>window.StudioBridge.getSnapshot().language.lab.phonology.classes.length===2);
+ assert.equal((await saved()).lab.phonology.classes[1].name,'Clicks');
+ await page.waitForFunction(()=>document.activeElement?.textContent==='Save phonemes & classes');
+ await units.fill(await units.inputValue()+' p');await button('Save phonemes & classes').click();
+ await page.getByRole('alert').filter({hasText:'duplicate phoneme'}).waitFor();assert.equal((await saved()).lab.phonology.phonemes.filter(row=>row.symbol==='p').length,1);
+ await button('Discard changes').click();
+ await button('Context rules').click();await button('Add ban rule').click();
+ await page.getByRole('textbox',{name:'Rule name · ban 1',exact:true}).fill('No final nasal');
+ await page.getByRole('textbox',{name:'Target phonemes · ban 1',exact:true}).fill('[Nasals]');
+ await page.getByRole('textbox',{name:'Right context · ban 1',exact:true}).fill('#');
+ await button('Save context rules').click();await page.waitForFunction(()=>window.StudioBridge.getSnapshot().language.lab.phonology.rules.length===1);
+ await button('Add change rule').click();
+ await page.getByRole('textbox',{name:'Rule name · replace 1',exact:true}).fill('Nasal shift');
+ await page.getByRole('textbox',{name:'Target phonemes · replace 1',exact:true}).fill('missing');
+ await page.getByRole('textbox',{name:'Replacement · replace 1',exact:true}).fill('n');
+ await button('Save context rules').click();await page.getByRole('alert').filter({hasText:'Unknown phoneme'}).waitFor();
+ await page.getByRole('textbox',{name:'Target phonemes · replace 1',exact:true}).fill('m');
+ await button('Save context rules').click();await page.waitForFunction(()=>window.StudioBridge.getSnapshot().language.lab.phonology.rules.length===2);
+ await button('Add ban rule').click();await page.getByRole('textbox',{name:'Rule name · ban 2',exact:true}).fill('No final click');await page.getByRole('textbox',{name:'Target phonemes · ban 2',exact:true}).fill('ǀ');await page.getByRole('textbox',{name:'Right context · ban 2',exact:true}).fill('#');await button('Move ban rule 2 up').click();await button('Save context rules').click();await page.waitForFunction(()=>window.StudioBridge.getSnapshot().language.lab.phonology.rules.length===3);assert.equal((await saved()).lab.phonology.rules[0].name,'No final click');
+ await page.getByRole('checkbox',{name:'Enabled · ban 1',exact:true}).uncheck();
+ page.once('dialog',dialog=>dialog.dismiss());await button('Phoneme units & classes').click();assert.equal(await page.locator('#contextsForm').isVisible(),true);
+ page.once('dialog',dialog=>dialog.dismiss());await page.goBack();await page.waitForFunction(()=>location.hash.includes('view=contexts'));assert.equal(await page.getByRole('checkbox',{name:'Enabled · ban 1',exact:true}).isChecked(),false);
+ assert.equal(await page.evaluate(()=>{const event=new Event('beforeunload',{cancelable:true});window.dispatchEvent(event);return event.defaultPrevented;}),true);
+ // Saving another editor changes the ownership fingerprint without deleting this draft.
+ await button('Add a word').click();await page.locator('#word').fill('t͡ʃa');await page.locator('#ipa').fill('t͡ʃa');await page.locator('#meaning').fill('migration test');await page.locator('#pos').fill('noun');await button('Save word').click();await page.locator('#wordDialog').waitFor({state:'hidden'});
+ await button('Save context rules').click();await page.getByRole('alert').filter({hasText:'saved language changed'}).waitFor();assert.equal(await page.getByRole('checkbox',{name:'Enabled · ban 1',exact:true}).isChecked(),false);
+ await button('Discard changes').click();await page.getByRole('checkbox',{name:'Enabled · ban 1',exact:true}).uncheck();
+ const before=await saved();
+ await page.evaluate(()=>{window.__originalSetItem=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key==='conlang-studio-canonical-v1')throw new DOMException('Synthetic quota failure','QuotaExceededError');return window.__originalSetItem.call(this,key,value);};});
+ await button('Save context rules').click();await page.getByRole('alert').filter({hasText:/storage|space|quota/i}).first().waitFor();assert.deepEqual((await saved()).lab.phonology.rules,before.lab.phonology.rules);assert.equal(await button('Save context rules').isEnabled(),true);
+ await page.evaluate(()=>{Storage.prototype.setItem=window.__originalSetItem;delete window.__originalSetItem;});await button('Save context rules').click();await page.waitForFunction(()=>window.StudioBridge.getSnapshot().language.lab.phonology.rules[0].enabled===false);
+ // A referenced class cannot be removed. After removing the references, removal is checkpointed.
+ await button('Phoneme units & classes').click();await button('Remove class 1').click();await button('Save phonemes & classes').click();await page.getByRole('alert').filter({hasText:/class/i}).waitFor();await button('Discard changes').click();
+ await button('Context rules').click();await button('Remove ban rule 2').click();await button('Save context rules').click();await page.waitForFunction(()=>window.StudioBridge.getSnapshot().language.lab.phonology.rules.length===2);
+ await button('Phoneme units & classes').click();await button('Remove class 1').click();page.once('dialog',dialog=>dialog.dismiss());await button('Save phonemes & classes').click();assert.equal((await saved()).lab.phonology.classes.length,2);
+ page.once('dialog',dialog=>dialog.accept());await button('Save phonemes & classes').click();await page.waitForFunction(()=>window.StudioBridge.getSnapshot().language.lab.phonology.classes.length===1);
+ const checkpoints=await page.evaluate(()=>new Promise((resolve,reject)=>{const request=indexedDB.open('conlang-studio-canonical-recovery',1);request.onsuccess=()=>{const db=request.result,read=db.transaction('checkpoints','readonly').objectStore('checkpoints').getAll();read.onsuccess=()=>{resolve(read.result);db.close();};read.onerror=()=>reject(read.error);};request.onerror=()=>reject(request.error);}));
+ assert(checkpoints.some(row=>row.name==='Before removing phoneme units or classes'&&JSON.stringify(row.data).includes('Nasals')));
+ await page.reload();await page.locator('#unitsForm').waitFor();assert.equal((await saved()).lab.phonology.classes[0].name,'Clicks');assert((await units.inputValue()).includes('ǀ'));
+ await page.setViewportSize({width:375,height:900});await button('Context rules').click();assert.equal(await page.locator('#contextsForm').isVisible(),true);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ // Seed an archived-settings fixture in this disposable context, then verify review guards.
+ const workspace=JSON.parse(await page.evaluate(()=>localStorage.getItem('conlang-studio-canonical-v1')));
+ const archive={consonants:'b d',patterns:'CCV'};
+ workspace.languages[0].soundMigration={version:1,archive,pending:true,reasons:['Synthetic archived-setting review']};
+ const Workspace=require('../dist/workspace-core.js');
+ await page.evaluate(bytes=>localStorage.setItem('conlang-studio-canonical-v1',bytes),JSON.stringify(Workspace.pack(workspace)));
+ await page.reload();await button('Phoneme units & classes').click();
+ const persistedUnits=await units.inputValue();await units.fill(persistedUnits+' ʘ');
+ page.once('dialog',dialog=>dialog.dismiss());await button('Keep active system · mark reviewed').click();assert.equal((await saved()).soundMigration.pending,true);assert.equal(await units.inputValue(),persistedUnits+' ʘ');
+ page.once('dialog',dialog=>dialog.accept());await button('Keep active system · mark reviewed').click();await page.waitForFunction(()=>window.StudioBridge.getSnapshot().language.soundMigration.pending===false);assert.deepEqual((await saved()).soundMigration.archive,archive);assert.equal(await units.inputValue(),persistedUnits);
+ await saveSettled();assert.deepEqual(errors,[]);
+ console.log('PASS React-only Phonology, units/classes, context validation/order, history and unload guards, stale edits, failed-write retention/retry, reference integrity, removal confirmation/checkpoint, Unicode reload, mobile rules and archived-setting review');
+}finally{await context.close();await browser.close();}

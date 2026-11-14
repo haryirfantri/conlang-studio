@@ -1,3 +1,4 @@
+import { PhonologyPanel } from "./phonology/panel";
 import { ActionButton } from "./components/action-button";
 import { WorkspaceBackupButton } from "./workspace-backup-button";
 import { sections } from "./sections";
@@ -65,7 +66,7 @@ function App() {
   const main = useRef<HTMLElement>(null),
     previous = useRef(s.module + ":" + s.view + ":" + s.languageId);
   const migrated =
-    s.module === "overview" ||
+    s.module === "overview" || s.module === "sounds" ||
     s.module === "syntax" ||
     (s.module === "lexicon" && s.view === "entries");
   const go = async (id: Section, view?: string) => {
@@ -209,6 +210,7 @@ function App() {
         {s.module === "lexicon" && s.view === "entries" && (
           <Lexicon key={s.languageId} s={s} onGo={go} />
         )}
+        {s.module === "sounds" && <PhonologyPanel key={s.languageId} s={s} />}
         <ContentIsland active={!migrated} />
         <footer className="m-footer">
           <span>Design preview <span aria-hidden="true">/</span> {s.language.name}</span>

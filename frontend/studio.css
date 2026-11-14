@@ -374,10 +374,16 @@ body.modern-active #toast { background: var(--m-navy); color: white; border-radi
 }
 
 /* State hooks remain visible after the shared button and surface reset. */
-.modern-active #view button.inventory-symbol { font-family: var(--m-ipa); min-inline-size: 38px; }
-.modern-active #view button.inventory-symbol[aria-pressed=true], .modern-active #view .morph-result button[aria-pressed=true] { background: var(--m-accent); color: white; border-color: var(--m-accent); box-shadow: inset 0 -3px 0 #d1dfbd; }
+.modern-active :is(#view,.ph-react) button.inventory-symbol { font-family: var(--m-ipa); min-inline-size: 38px; }
+.modern-active :is(#view,.ph-react) button.inventory-symbol[aria-pressed=true], .modern-active #view .morph-result button[aria-pressed=true] { background: var(--m-accent); color: white; border-color: var(--m-accent); box-shadow: inset 0 -3px 0 #d1dfbd; }
 .modern-active #view [data-pairing-outcome][aria-pressed=true] { background: var(--m-soft); border-color: var(--m-accent); font-weight: 700; }
 .modern-active #view .system-panel :is(.palette-token,.family-V .palette-token,.family-K .palette-token,.family-T .palette-token) { color: var(--m-ink); background: var(--m-surface); border-color: var(--m-control-line); }
 .modern-active #view .system-panel :is(.palette-more,.position-row,.position-row span:last-child,summary) { color: var(--m-muted); }
 .modern-active #view .system-panel :is(.position-map,details) { border-color: var(--m-line); }
-@media(max-width:760px){.modern-active #view button.inventory-symbol{min-inline-size:44px;min-block-size:44px}}
+@media(max-width:760px){.modern-active :is(#view,.ph-react) button.inventory-symbol{min-inline-size:44px;min-block-size:44px}}
+
+/* Shared native form surfaces used by migrated workflows. */
+.m-form label{color:var(--m-muted);font-size:12px}.m-form label:has(>input:not([type=checkbox])),.m-form label:has(>textarea),.m-form label:has(>select){display:grid;gap:6px}.m-form :is(input:not([type=checkbox]),select,textarea){max-inline-size:100%;min-inline-size:0;min-block-size:42px;border:1px solid var(--m-control-line);border-radius:5px;padding:9px 12px;font:14px/1.6 var(--m-sans);color:var(--m-ink);background:var(--m-surface)}.m-form textarea{inline-size:100%;resize:vertical}.m-form .m-checkline{display:flex;gap:8px;align-items:center}.m-form input[type=checkbox]{accent-color:var(--m-accent)}.m-form h4{font:600 15px/1.5 var(--m-sans);color:var(--m-ink);margin-block:14px 10px}.m-help{font:12px/1.8 var(--m-sans);color:var(--m-muted);margin-block:10px!important}.ph-react .table-wrap{border:1px solid var(--m-line);border-radius:4px;max-inline-size:100%;overflow-x:auto}.ph-react .ipa-matrix table{inline-size:100%;font-size:12px}.ph-react .ipa-matrix th{color:var(--m-muted);background:var(--m-soft)}.ph-react .ph-error{color:#863d2a;background:#fbefea;border:1px solid #caa799;padding:12px}.ph-ordered>fieldset{border:1px solid var(--m-line);border-radius:5px;padding:16px;margin-block:16px}.ph-ordered>fieldset>legend{font-size:12px;padding-inline:6px}.ph-ordered .m-actions{margin-block-start:12px}.m-form :is(button,input,select,textarea):disabled{opacity:.55;cursor:default}.ph-react button.inventory-symbol[aria-pressed=true]{outline-offset:2px}.m-form .m-panel>h2{margin-block-end:12px}
+@media(max-width:1000px){.m-form :is(input:not([type=checkbox]),select,textarea){font-size:16px;min-block-size:44px}.m-form button{min-block-size:44px}}
+
+.m-form-fields{border:0;padding:0;margin:0;min-inline-size:0}.m-form :is(h2,h3){font-family:var(--m-sans)}

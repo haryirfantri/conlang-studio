@@ -42,75 +42,12 @@ for(const language of state.languages)if(language.lab)Morphology.complete(langua
 /* Distributed editors share the existing lab.rules and its 0–10 semantics. */
 function frequencyExplanation(){return '<p class="hint">0 excludes a choice; 10 always admits it to a draw. Intermediate values are chances out of 10, not percentages of final output. Position and pattern settings are independent. Save explicitly to apply language defaults.</p>';}
 function generationSettingsOverview(){const cfg=config();return `<section class="card"><h2>Generation overview</h2><p class="muted">One shared configuration. Edit each setting alongside its sound or syllable inventory.</p><div class="generation-settings-links"><button type="button" data-sound-generation-patterns><span class="generation-area-mark">CV</span><strong>Syllable patterns</strong><small>Availability and positional preferences</small><span>Edit settings →</span></button>${Object.entries({C:'Onset',V:'Nucleus',K:'Coda',T:'Tone'}).map(([role,name])=>`<button type="button" data-frequency-role="${role}"><span class="generation-area-mark">${role}</span><strong>${name}</strong><small>${Morphology.codes.filter(c=>c.endsWith(role)).reduce((n,c)=>n+cfg.inventory[c].length,0)} inventory entries</small><span>Edit settings →</span></button>`).join('')}</div><details><summary>Enabled syllable patterns by position</summary>${Object.entries(posNames).map(([pos,label])=>`<p>${label}: ${(cfg.rules['SF|'+pos]||[]).filter(r=>r.weight>0&&cfg.allowedForms.includes(r.value)).map(r=>esc(formNames[r.value])).join(', ')||'None enabled — review in Phonology'}</p>`).join('')}</details>${generationContextSummary(cfg)}<p class="hint">Morpheme type and word-class assignment weights remain separate: they classify existing forms and do not alter generation.</p></section>`;}
-function phonologyFrequencyPanel(code) {
- const cfg=config(), role=code?.at(-1);
- const forms=cfg.allowedForms.filter(form=>!role||role==='T'||Morphology.forms[form].includes(role));
- if(code&&!forms.includes(ruleForm))ruleForm=forms[0];
- if(code&&!forms.length)return `<section class="card ph-empty"><h3>No matching syllable pattern</h3><p>Make a syllable pattern with ${inventoryRoles[role].toLowerCase()} available before setting its frequencies.</p><button type="button" data-sound-page="patterns" data-pattern-availability>Choose syllable patterns</button></section>`;
- const sizeKey=code&&role!=='T'?role+' Formation|'+ruleForm+'|'+rulePosition:null;
- const soundKey=code?code+'|'+ruleForm+'|'+rulePosition:'SF|'+rulePosition;
- return `<section id="soundFrequencyPanel" class="ph-editor" aria-labelledby="soundFrequencyTitle">
-  <form id="weightsForm" aria-labelledby="soundFrequencyTitle">
-   <header class="ph-editorhead"><div><h3 id="soundFrequencyTitle">${code?inventoryRoles[role]:'Syllable pattern'} preferences</h3><span data-frequency-status role="status">Saved settings shown</span></div><div class="ph-editoractions"><button type="reset">Discard changes</button><button type="submit" class="primary">Save changes</button></div></header>
-   <p data-frequency-error class="ph-error" role="alert" tabindex="-1" hidden></p>
-   <div class="ph-context"><label>Syllable position<select id="soundFrequencyPosition">${options(posNames,rulePosition)}</select></label>${code?`<label>Syllable pattern<select id="soundFrequencyForm">${options(Object.fromEntries(forms.map(form=>[form,formNames[form]])),ruleForm)}</select></label>`:''}<p>Editing one context. Other positions${code?' and patterns':''} keep their own settings.</p></div>
-   <details class="ph-change-review" data-frequency-review hidden><summary>Review changes</summary><ul></ul></details>
-   <div class="ph-rulelayout ${sizeKey?'':'ph-withoutsize'}">
-    ${sizeKey?`<section class="ph-sizecard"><span class="ph-kicker">FORMATION</span><h4>Component size</h4><p>Choose which sizes may be drawn. A cluster size needs entries in its matching category.</p>${frequencyEditorRows(sizeKey,'Formation sizes')}<p class="ph-smallnote">0 excludes a size. 10 always admits it to a draw.</p></section>`:''}
-    <section class="ph-soundcard"><header><div><span class="ph-kicker">${code?'REALIZATION':'STRUCTURE'}</span><h4>${code?esc(codeNames[code]):'Syllable patterns'}</h4></div><span class="ph-entrycount">${(cfg.rules[soundKey]||[]).length} choices</span></header>
-     ${code?'<label class="ph-search">Filter sounds<input type="search" data-frequency-filter data-view-only autocomplete="off" spellcheck="false" placeholder="Find a sound or sequence…"></label><p class="ph-filterstatus" data-frequency-filter-status role="status"></p>':'<p class="ph-smallnote">Unavailable patterns keep their preferences. Enable them in Availability to include them in generation.</p>'}
-     <div data-frequency-sounds>${frequencyEditorRows(soundKey,code?'Sound frequencies':'Pattern frequencies')}</div>
-     <p data-frequency-no-matches class="ph-smallnote" hidden>No matching sounds. Clear the filter to see all entries.</p>
-    </section>
-   </div>
-   <details class="ph-explanation"><summary>Understanding the 0–10 frequency scale</summary>${frequencyExplanation()}</details>
-  </form>
- </section>`;
-}
-function frequencyEditorRows(key,title) {
- const rows=config().rules[key]||[];
- return `<fieldset class="ph-frequency-list"><legend>${esc(title)}</legend>${rows.length?rows.map((row,index)=>{
-  const unavailable=key.startsWith('SF|')&&!config().allowedForms.includes(row.value);
-  const label=key.startsWith('SF|')?formNames[row.value]:key.includes(' Formation|')?codeNames[row.value]:row.value;
-  return `<label class="ph-frequency-row"><span><strong>${esc(label||row.value)}</strong><small>${unavailable?'Unavailable pattern':row.weight===0?'Excluded':row.weight===10?'Always admitted':'Admission frequency'}</small></span><span class="ph-frequency-value"><input type="number" min="0" max="10" step="1" required value="${row.weight}" data-weight="${esc(key)}" data-row="${index}" ${unavailable?'disabled':''} aria-label="Frequency for ${esc(label||row.value)}"><span>/ 10</span></span></label>`;
- }).join(''):'<p class="ph-smallnote">No saved entries in this category. Add them in Inventory, then return here.</p><button type="button" data-sound-workspace="inventory">Open inventory</button>'}</fieldset>`;
-}
-function bindFrequencyEditor() {
- const form=$('weightsForm');if(!form?.querySelector('[data-frequency-status]'))return;
- const filter=form.querySelector('[data-frequency-filter]'), review=form.querySelector('[data-frequency-review]');
- const update=()=>{
-  const changed=[...form.querySelectorAll('[data-weight]:not(:disabled)')].filter(input=>input.value!==input.defaultValue);
-  form.querySelector('[data-frequency-status]').textContent=changed.length?changed.length+' unsaved '+(changed.length===1?'change':'changes'):'Saved settings shown';
-  review.hidden=!changed.length;review.querySelector('summary').textContent='Review '+changed.length+' '+(changed.length===1?'change':'changes');
-  const list=review.querySelector('ul');list.replaceChildren();
-  for(const input of form.querySelectorAll('[data-weight]')) {
-   if(!input.disabled)input.closest('label').querySelector('small').textContent=input.value==='0'?'Excluded':input.value==='10'?'Always admitted':'Admission frequency';
-  }
-  for(const input of changed) {
-   const item=document.createElement('li');item.textContent=input.closest('label').querySelector('strong').textContent+': '+input.defaultValue+' → '+input.value+' / 10';list.append(item);
-  }
- };
- const applyFilter=()=>{
-  if(!filter)return;const query=filter.value.trim().normalize('NFC').toLocaleLowerCase(),rows=[...form.querySelectorAll('[data-frequency-sounds] .ph-frequency-row')];let visible=0;
-  for(const row of rows){row.hidden=!row.querySelector('strong').textContent.normalize('NFC').toLocaleLowerCase().includes(query);if(!row.hidden)visible++;}
-  form.querySelector('[data-frequency-filter-status]').textContent=query?visible+' of '+rows.length+' sounds shown':'';
-  form.querySelector('[data-frequency-no-matches]').hidden=!query||!!visible;
- };
- if(filter)filter.addEventListener('input',applyFilter);
- form.addEventListener('input',update);
- form.addEventListener('reset',()=>requestAnimationFrame(()=>{const error=form.querySelector('[data-frequency-error]');if(error)error.hidden=true;update();applyFilter();}));
- form.addEventListener('invalid',()=>{if(filter){filter.value='';applyFilter();}},true);
- form.addEventListener('generation-saved',update);update();
-}
 function bindFrequencySave(){
  const form=$('weightsForm');if(!form)return;const ownerId=lang().id,baseline=JSON.stringify(config().rules);let busy=false;
  form.onsubmit=async event=>{event.preventDefault();if(busy)return;const error=form.querySelector('[data-frequency-error]'),button=event.submitter||form.querySelector('[type=submit]');try{if(lang().id!==ownerId||JSON.stringify(config().rules)!==baseline)throw Error('The saved configuration changed. Reopen this editor before saving.');const next=Morphology.copy(config());for(const input of form.querySelectorAll('[data-weight]:not(:disabled)')){const value=Number(input.value);if(!Number.isInteger(value)||value<0||value>10)throw Error('Use whole-number frequencies between 0 and 10.');next.rules[input.dataset.weight][Number(input.dataset.row)].weight=value;}Morphology.validate(next);busy=true;button.disabled=true;if(error)error.hidden=true;await updateLanguage(owner=>{owner.lab=next;});labResults=[];for(const input of form.querySelectorAll('[data-weight]'))input.defaultValue=String(next.rules[input.dataset.weight][Number(input.dataset.row)].weight);bindFrequencySave();if(form.dispatchEvent)form.dispatchEvent(new Event('generation-saved'));toast('Generation frequencies saved locally.');}catch(problem){if(error){error.textContent=problem.message;error.hidden=false;error.focus();}else toast(problem.message);}finally{busy=false;button.disabled=false;}};
 }
-function bindPhonologyFrequencies(){bindFrequencySave();bindFrequencyEditor();for(const [id,key] of [['soundFrequencyPosition','position'],['soundFrequencyForm','form']]){const input=$(id);if(input)input.onchange=()=>{if(!canLeaveEditor()){input.value=key==='position'?rulePosition:ruleForm;return;}if(key==='position')rulePosition=input.value;else ruleForm=input.value;drawSounds();$(id)?.focus();};}}
 function openFrequencyRole(role){if(!Object.hasOwn(inventoryRoles,role))return;soundEditorMode='generation';tab='sounds';soundPage='chart';chartInventoryCode=inventoryGroups[role][0][0];render();$('soundFrequencyPanel')?.scrollIntoView({block:'start'});}
 document.addEventListener('click',event=>{const button=event.target.closest('button');if(!button?.dataset.frequencyRole)return;if(!canLeaveEditor())return;openFrequencyRole(button.dataset.frequencyRole);});
-
-function requireSavedFrequencyDraft(){if([...document.querySelectorAll('#weightsForm [data-weight]')].some(input=>input.value!==input.defaultValue))throw Error('Save or reset the frequency draft before saving inventory or syllable availability.');}
 
 function generationContextSummary(cfg){return `<details><summary>Size and tone settings by pattern</summary><div class="table-wrap"><table data-table-controls="manual" data-pagination="none" aria-label="Positional generation settings"><thead><tr><th scope="col">Position</th><th scope="col">Pattern</th><th scope="col">Onset sizes</th><th scope="col">Nucleus sizes</th><th scope="col">Coda sizes</th><th scope="col">Tone choices</th></tr></thead><tbody>${Object.entries(posNames).flatMap(([position,label])=>cfg.allowedForms.map(pattern=>`<tr><td>${label}</td><td>${esc(formNames[pattern])}</td>${['C','V','K'].map(role=>`<td>${Morphology.forms[pattern].includes(role)?((cfg.rules[role+' Formation|'+pattern+'|'+position]||[]).filter(row=>row.weight>0).map(row=>esc(row.value[0])).join(', ')||'None enabled'):'Not used'}</td>`).join('')}<td>${(cfg.rules['T|'+pattern+'|'+position]||[]).filter(row=>row.weight>0).length||'No tone'}</td></tr>`)).join('')}</tbody></table></div><p class="hint">These are enabled choices, not predicted output percentages. Syllable availability and positional frequencies still determine which patterns can be drawn.</p></details>`;}
 
